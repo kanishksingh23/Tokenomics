@@ -71,3 +71,17 @@ def test_results_refuse_unfinished_batches():
                 return type("B", (), {"id": bid, "status": "in_progress", "request_counts": None})()
     with pytest.raises(RuntimeError, match="in_progress"):
         batch.results(Pending, "b1", ["a"])
+
+
+def test_price_table_age_warns_then_fails():
+    from datetime import date, timedelta
+
+    from tokenomics import pricing
+    checked = date.fromisoformat(pricing.PRICING_AS_OF)
+    assert pricing.pricing_age_days(checked + timedelta(days=10)) == 10
+    assert pricing.pricing_status(checked + timedelta(days=pricing.WARN_AFTER_DAYS))[0] == "ok"
+    assert pricing.pricing_status(checked + timedelta(days=pricing.WARN_AFTER_DAYS + 1))[0] == "warn"
+    assert pricing.pricing_status(checked + timedelta(days=pricing.STALE_AFTER_DAYS))[0] == "warn"
+    level, msg = pricing.pricing_status(checked + timedelta(days=pricing.STALE_AFTER_DAYS + 1))
+    assert level == "stale" and "pricing page" in msg
+    assert pricing.pricing_status(checked - timedelta(days=1))[0] == "invalid"   # typo'd future date

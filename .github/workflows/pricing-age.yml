@@ -1,0 +1,25 @@
+name: Price table age
+
+# Every cost in the project comes from the hand-typed table in tokenomics/pricing.py. This
+# weekly check catches an out-of-date table even when nobody pushes: it fails (and GitHub
+# emails the repo owner) once the table is more than 90 days old. Can also be run by hand
+# from the Actions tab. Note: GitHub pauses scheduled workflows after 60 days with no commits.
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"        # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  age:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Check the price table's age (no dependencies needed)
+        run: python -m tokenomics.pricing

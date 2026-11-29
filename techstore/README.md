@@ -168,7 +168,7 @@ python cli.py --batch data/questions_dev.jsonl --out runs/sol_baseline.jsonl
                                     # all 64 traces grouped under session "sol_baseline"
 ```
 
-- **Costs are ours, not guessed:** they're sent from the pricing table in `config.py`, so
+- **Costs are ours, not guessed:** they're sent from the price table in `tokenomics/pricing.py` (re-exported by `config.py`), so
   Langfuse's numbers match `cost_usd` in the results file exactly.
 - **Mock runs are kept apart:** they go to the `mock` environment, real calls to `development`.
   Pick the environment at the top of the Langfuse page.

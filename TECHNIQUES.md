@@ -190,12 +190,12 @@ design (no repeats). Rahul's repeat-traffic set will measure it fairly.
 
 ---
 
-## 8. FAQ shortcut ✅ built; waiting for approval
+## 8. FAQ shortcut ✅ built; all answers approved
 
 **Attacks:** common questions, from the **first** time they're asked (a cache helps only from
 the second).
 
-**How it works:** 22 answers to top questions, written in advance from the documents. They reach
+**How it works:** 23 answers to top questions, written in advance from the documents. They reach
 customers without any model checking them, so **a person must approve each one**; until then
 nothing is served. A question qualifies only if it clearly matches one FAQ (≥ 0.75 and clearly
 closer than any other), has no numbers, is a single question, and names no specific product.
@@ -203,8 +203,9 @@ closer than any other), has no numbers, is a single question, and names no speci
 **Measured:** 3 of 64 dev questions answered, in **~8 ms instead of ~3 s**, with **0 wrong
 matches**: −3.8% tokens on a deliberately hard question set (real traffic has more FAQs).
 
-**Status:** `tokenomics/faq.py` (matcher) + `techstore/data/faq.jsonl`; waiting for Rahul's
-approval (`techstore/FAQ_REVIEW.md`).
+**Status:** `tokenomics/faq.py` (matcher) + `techstore/data/faq.jsonl`. Rahul approved all 23
+answers (`techstore/FAQ_REVIEW.md`); an unapproved answer is still never served, and a question
+whose closest FAQ is unapproved goes to the model.
 
 ---
 
@@ -398,7 +399,7 @@ were never cached, and limit refusals reached the customer as a polite message.
 | 5 | Adaptive context | Documents | Sol −12.4% cost, 64/64 (−16% with #3) | ✅ Default |
 | 6 | Prompt compression | Documents | — | ❓ Mentor |
 | 7 | Safe response cache | Repeated questions | = repeat rate; 45/45 safety | ✅ Built |
-| 8 | FAQ shortcut | Common questions | −3.8% tokens on a hard set; 8 ms | ✅ Awaiting approval |
+| 8 | FAQ shortcut | Common questions | −3.8% tokens on a hard set; 8 ms | ✅ On (23/23 approved) |
 | 9 | Conversation memory | Chat history | −24% at 10 turns, −46% at 20 (simulated); no context lost | ✅ Available, off |
 | 10 | Prompt caching | Price of repeats | Cache layout −26.5% on long chats (real), 26/26 | ✅ Chat default |
 | 11 | Batch API and Flex | Price, offline work | Exactly −50% per token (Batch: within 24 h; Flex: slower live calls) | ✅ Built; live check pending |

@@ -1,12 +1,11 @@
-"""Streamlit demo for the TechStore support agent (Phase 0).
+"""Streamlit demo for the TechStore support agent.
 
     streamlit run app.py
 
-The right-hand inspector is the important half. In Phase 0 it shows retrieval,
-tokens, cost and latency. When the router lands in Week 4 it gains rows for
-cache status, complexity score, tier, uncertainty signals and savings -- the
-same panel, more fields. Keeping it here from the start means the response
-schema grows with it instead of being retrofitted in Week 12.
+The right-hand inspector is the important half: for each answer it shows what happened
+underneath (FAQ shortcut or model, routing tier and escalation, documents sent, tokens, cost,
+latency, provider cache hits, memory) and which cost techniques are switched on. The demo
+walkthrough is docs/demo_script.md.
 """
 from __future__ import annotations
 
@@ -17,6 +16,7 @@ import streamlit as st
 import config
 from agent import SupportAgent
 from tokenomics import tracing
+from tokenomics.pricing import pricing_status
 
 st.set_page_config(page_title="TechStore Support", page_icon="🎧", layout="wide")
 
@@ -78,6 +78,9 @@ with st.sidebar:
     st.divider()
     st.caption(f"Endpoint `{config.BASE_URL}`")
     st.caption(f"Pricing as of {config.PRICING_AS_OF}")
+    _price_level, _price_msg = pricing_status()
+    if _price_level != "ok":
+        st.warning(_price_msg)
 
 agent = get_agent(model, retriever, top_k, mock, memory)
 
@@ -138,7 +141,7 @@ with right:
                           "and output costs 5x input on Sol.")
         else:
             a.metric("Cost", f"${r.cost_usd:.6f}",
-                     help="From provider-reported token counts x the pricing table in config.py.")
+                     help="From provider-reported token counts x the price table in tokenomics/pricing.py.")
         b.metric("Latency", "—" if r.cost_is_estimate else f"{r.latency_ms:.0f} ms")
         a.metric("Prompt tokens", r.prompt_tokens)
         b.metric("Output tokens (assumed)" if r.cost_is_estimate else "Output tokens",
@@ -185,9 +188,17 @@ with right:
         est = any(t.cost_is_estimate for t in st.session_state.history)
         st.metric("Est. session spend" if est else "Session spend",
                   f"{'~' if est else ''}${st.session_state.spend:.5f}",
-                  help="Phase 0 has no router, so this is the baseline cost. "
-                       "From Week 4 the inspector also shows what the router saved.")
+                  help="What this conversation has cost so far, every model call included.")
         st.caption(f"{len(st.session_state.history)} question(s) this session")
 
         st.divider()
-        st.caption("⬜ Cache · ⬜ Tier routing · ⬜ Escalation — arrive Weeks 4–8")
+        on = [("short instructions", agent.system_prompt_name == "system_prompt.txt"),
+              ("verbosity=low", agent.verbosity == "low"),
+              ("adaptive context", agent.context_margin is not None),
+              ("FAQ shortcut", agent.faq is not None),
+              ("routing", agent.router is not None),
+              ("prompt-cache layout", agent.prompt_layout == "cache"),
+              (f"memory: {agent.memory_mode}", agent.memory_mode != "off"),
+              ("spending limits", agent.limits is not None)]
+        st.caption("**Techniques on:** " + " · ".join(f"✅ {n}" for n, ok in on if ok)
+                   + "".join(f" · ⬜ {n}" for n, ok in on if not ok and not n.startswith("memory")))

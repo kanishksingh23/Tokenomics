@@ -1453,9 +1453,17 @@ Later it will also start Redis, ChromaDB and the gateway.
 
 ### CI (Continuous Integration)
 **What it is:** a robot that runs all the checks automatically **every time code is pushed**.
-**In our project:** GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs lint, 26 tests and the
-data checks on Python 3.10 and 3.13, then builds the Docker image. The green ✓ badge in the README shows it passed.
+**In our project:** GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs lint, 78 tests (no API calls), the
+price-table age check and the data checks on Python 3.10 and 3.13, then builds the Docker image. The green ✓ badge in the README shows it passed.
 **Why:** a test you have to *remember* to run doesn't protect you.
+
+### Scheduled workflow (cron)
+**What it is:** a CI job that runs on a **timetable** instead of on a push. `cron` is the old Unix way of writing
+timetables: `0 6 * * 1` means "minute 0, hour 6, any day of the month, any month, Mondays".
+**In our project:** [.github/workflows/pricing-age.yml](.github/workflows/pricing-age.yml) runs every Monday and fails
+(GitHub then emails the owner) if the price table is over 90 days old. CI also warns from 60 days on every push.
+**Why:** prices go out of date while nobody is pushing code, so a push-only check would miss it. (GitHub pauses
+scheduled jobs after 60 days without commits.)
 
 ### ruff, mypy, pytest
 - **ruff:** checks code style and catches small mistakes (unused variables, messy imports).
@@ -1503,6 +1511,14 @@ Adding a new provider becomes a small job.
 - **Open source:** the code is public and anyone can use it.
 - **MIT / Apache 2.0:** permissive licences: anyone may reuse the code if they keep the copyright notice.
 - **CLA:** a form outside contributors sign so the project can change its licence later.
+- **Permissive vs copyleft:** *permissive* licences (MIT, BSD, Apache) only ask you to keep the notice. *Copyleft*
+  licences (GPL, AGPL) also require anything built from the code to be shared under the same licence. *Weak
+  copyleft* (MPL) applies that only to changes made to the licensed files themselves.
+- **Nominative use:** naming a real brand to describe something ("Intel Core Ultra 5" in a laptop spec) is allowed;
+  pretending to *be* the brand is not.
+- **`.example` domain:** reserved for examples (RFC 2606), so `techstore.example` can never belong to a real company.
+- **In our project:** every dependency, the MiniLM model and our data are checked in
+  [docs/third_party_licences.md](docs/third_party_licences.md): all allowed, no GPL.
 
 ---
 
@@ -1594,3 +1610,4 @@ names over made-up ones; if a fact changes (like a price or a count), update it 
 | 2026-11-25 | Real-run results added to answer-length control (`verbosity`), run-to-run variation (noise floor), prompt layout, adaptive context; added taking back earlier answers. |
 | 2026-11-26 | Model routing built: added cheap-first routing, noisy-OR, replay evaluation; escalation and uncertainty score updated with what was built. |
 | 2026-11-29 | Batch API built: updated Batch API; added service tier and Flex processing. |
+| 2026-11-29 | Added scheduled workflow (cron); added permissive vs copyleft, nominative use and the `.example` domain to Open source and licences. |

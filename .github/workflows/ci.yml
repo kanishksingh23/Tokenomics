@@ -33,6 +33,8 @@ jobs:
         run: python -m pytest ../tests -q
       - name: Data integrity
         run: python validate_data.py
+      - name: Price table age (warns after 60 days, fails after 90)
+        run: python -m tokenomics.pricing
 
   cache-safety:
     name: cache safety suite (real embedding model)

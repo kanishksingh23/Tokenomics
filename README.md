@@ -24,4 +24,13 @@ moved from `techstore/` into the `tokenomics/` package, and the TechStore script
   [tokenomics/README.md](tokenomics/README.md)
 - **Run the TechStore chatbot**, directly or through the gateway: [techstore/README.md](techstore/README.md)
 
-New to the terms used here? See the [learning guide](LEARNING.md): every concept in the project, explained in plain language. 
+New to the terms used here? See the [learning guide](LEARNING.md): every concept in the project, explained in plain language.
+
+Presenting the project? The live-demo walkthrough is [docs/demo_script.md](docs/demo_script.md). 
+
+## Licence
+
+Code: [MIT](LICENSE). TechStore is a **fictional** shop: its products, orders, policies and
+contact details are invented for testing (addresses use the reserved `techstore.example`
+domain). Licences of the libraries, the embedding model and the data are checked in
+[docs/third_party_licences.md](docs/third_party_licences.md).

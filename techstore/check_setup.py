@@ -12,9 +12,9 @@ import difflib
 import importlib
 import subprocess
 import sys
-from datetime import date
 
 import config
+from tokenomics.pricing import pricing_status
 
 OK, WARN, FAIL = "  ok  ", " warn ", " FAIL "
 _failures = 0
@@ -127,9 +127,8 @@ def check_pricing() -> None:
         else:
             report(FAIL, f"{role} {model} has no entry in config.PRICING",
                    "every cost for this model would be recorded as $0")
-    age = (date.today() - date.fromisoformat(config.PRICING_AS_OF)).days
-    report(OK if age <= 90 else WARN, f"pricing table is {age} days old (as of {config.PRICING_AS_OF})",
-           None if age <= 90 else "re-check prices against the provider's pricing page")
+    level, msg = pricing_status()
+    report({"ok": OK, "warn": WARN}.get(level, FAIL), msg)
     print("         note: prices come from research, not your account. Confirm them on the")
     print("         provider's pricing page; a wrong price makes every measured cost wrong.")
 
