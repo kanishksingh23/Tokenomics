@@ -331,7 +331,7 @@ A small live check is in `techstore/runs/PENDING_CREDITS.md` (row 11).
 
 ---
 
-## 14. Model routing ✅ built; evaluated on real answers (replay)
+## 14. Model routing ✅ default; evaluated on real answers (replay)
 
 **Attacks:** the **price per token**, the biggest lever: Sol costs 20× more than Luna.
 
@@ -361,8 +361,10 @@ had visible patterns: a refusal line before a real answer, or "I don't have info
 ~3.5× more (it escalates on a phrase that is usually legitimate). The checks were designed on the dev answers, so
 the fair number comes from Rahul's fresh test questions.
 
-**Status:** `tokenomics/routing.py`; `--model auto` in TechStore (CLI and demo), `"model": "auto"` in the
-gateway; `routing_replay.py`. A live run is in `techstore/runs/PENDING_CREDITS.md` (row 10).
+**Status:** `tokenomics/routing.py`; `routing_replay.py`. **TechStore's default model since 2026-11-30**
+(`DEFAULT_MODEL=auto`: CLI, `batch_run.py`, demo); experiments that need one fixed model pass `--model`. In the
+gateway, apps opt in per request with `"model": "auto"` (a request naming a model gets that model). A live
+run is in `techstore/runs/PENDING_CREDITS.md` (row 10).
 
 ---
 
@@ -404,7 +406,7 @@ were never cached, and limit refusals reached the customer as a polite message.
 | 10 | Prompt caching | Price of repeats | Cache layout −26.5% on long chats (real), 26/26 | ✅ Chat default |
 | 11 | Batch API and Flex | Price, offline work | Exactly −50% per token (Batch: within 24 h; Flex: slower live calls) | ✅ Built; live check pending |
 | 12 | Spending limits | Runaway total | Caps the bill ($29 bug → $1) | ✅ Built |
-| 14 | **Model routing** (cheap-first + escalation) | **Price per token** | −88% to −92% cost vs always-Sol, 0 wrong (replay) | ✅ Built; live run pending |
+| 14 | **Model routing** (cheap-first + escalation) | **Price per token** | −88% to −92% cost vs always-Sol, 0 wrong (replay) | ✅ Default; live run pending |
 
 Techniques 1–12 mostly cut **tokens**; together their saving is meaningful but moderate (Sol −16% from
 adaptive context + `verbosity=low`). **Routing** attacks the largest lever, the **20× price gap** between Sol

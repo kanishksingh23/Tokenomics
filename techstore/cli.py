@@ -21,7 +21,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("question", nargs="?")
     ap.add_argument("--model", default=None,
-                    help="a model name, or auto: cheap model first, escalate when needed (routing)")
+                    help="a model name, or auto: cheap model first, escalate when needed "
+                         "(routing; the default, set by DEFAULT_MODEL)")
     ap.add_argument("--retriever", default=None, choices=["embedding", "keyword", "auto"])
     ap.add_argument("--top-k", type=int, default=None)
     ap.add_argument("--reasoning-effort", default=None,

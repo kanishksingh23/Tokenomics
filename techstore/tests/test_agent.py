@@ -689,7 +689,8 @@ def test_spending_limit_decisions():
 def test_agent_spending_limits():
     from agent import LIMIT_REACHED
     from tokenomics.spending_limits import SpendingLimits
-    agent = SupportAgent(retriever_mode="keyword", mock=True, faq=False)
+    # Fixed on Sol so there is something to downgrade (with routing, Luna answers anyway).
+    agent = SupportAgent(model=config.FRONTIER_MODEL, retriever_mode="keyword", mock=True, faq=False)
     agent.limits = SpendingLimits(":memory:", client_daily_usd=0.006, global_daily_usd=1.0, rpm=0,
                                   downgrade_model=config.ECONOMY_MODEL)
     seen = []
@@ -752,3 +753,6 @@ def test_adopted_defaults():
     assert "verbosity" not in off.last_request and off.context_margin is None
     assert config.CONTEXT_MARGIN == 0.25 and config.CHAT_LAYOUT == "cache"
     assert config.PROMPT_LAYOUT == "classic"     # single questions keep the measured layout
+    # 2026-11-30: routing is the default model (replay: -92% cost, 0 wrong)
+    assert config.DEFAULT_MODEL == "auto" and agent.model == "auto" and agent.router is not None
+    assert SupportAgent(model=config.FRONTIER_MODEL, retriever_mode="keyword", mock=True).router is None

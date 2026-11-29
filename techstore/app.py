@@ -49,7 +49,10 @@ with st.sidebar:
 
     st.divider()
     st.subheader("⚙️ Configuration")
-    model = st.selectbox("Model", ["auto", config.FRONTIER_MODEL, config.ECONOMY_MODEL],
+    model_options = ["auto", config.FRONTIER_MODEL, config.ECONOMY_MODEL]
+    model = st.selectbox("Model", model_options,
+                         index=model_options.index(config.DEFAULT_MODEL)
+                         if config.DEFAULT_MODEL in model_options else 0,
                          help="auto: the cheap model answers first; the expensive one is asked only "
                               "if that answer looks weak (model routing).")
     retriever_modes = ["auto", "keyword", "embedding"]

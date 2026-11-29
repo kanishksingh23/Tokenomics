@@ -938,8 +938,8 @@ a hard rule before the call (code in the question, a very long question) or a we
 **Example:** a clinic where the nurse sees everyone first and only some patients go on to the specialist.
 **Why it works for us:** Sol costs 20× more than Luna, so trying Luna first stays cheaper unless almost every
 question (over ~95%) needs Sol. Luna was never wrong on our 64 dev questions.
-**In our project:** `--model auto` (TechStore) and `"model": "auto"` (gateway). Replay: −88% to −92% cost vs
-always-Sol, 0 wrong answers.
+**In our project:** TechStore's default since 30 Nov 2026 (`DEFAULT_MODEL=auto`; `--model gpt-6.1-sol` for a fixed
+model), and `"model": "auto"` in the gateway. Replay: −88% to −92% cost vs always-Sol, 0 wrong answers.
 
 ### Noisy-OR (combining independent evidence)
 **What it is:** a way to combine several warning signs, each with a strength between 0 and 1:
@@ -1610,4 +1610,5 @@ names over made-up ones; if a fact changes (like a price or a count), update it 
 | 2026-11-25 | Real-run results added to answer-length control (`verbosity`), run-to-run variation (noise floor), prompt layout, adaptive context; added taking back earlier answers. |
 | 2026-11-26 | Model routing built: added cheap-first routing, noisy-OR, replay evaluation; escalation and uncertainty score updated with what was built. |
 | 2026-11-29 | Batch API built: updated Batch API; added service tier and Flex processing. |
+| 2026-11-30 | Cheap-first routing: now TechStore's default model. |
 | 2026-11-29 | Added scheduled workflow (cron); added permissive vs copyleft, nominative use and the `.example` domain to Open source and licences. |

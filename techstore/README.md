@@ -28,7 +28,8 @@ python check_setup.py                                # free pre-flight: key, mod
 python check_setup.py --ping                         # plus one tiny real call (< $0.001)
 
 python cli.py --mock "Can I return opened headphones?"   # full pipeline, no key, no spend
-python cli.py "Can I return opened headphones?"          # calls the model
+python cli.py "Can I return opened headphones?"          # calls the model (default: auto = routing)
+python cli.py --model gpt-6.1-sol "Can I return opened headphones?"   # one fixed model, no routing
 python cli.py --batch data/questions_dev.jsonl --out results_real.jsonl
 python review_results.py results_real.jsonl --sheet review.csv   # read, grade, calibrate
 streamlit run app.py                                     # the demo
@@ -164,7 +165,7 @@ the exact prompt, the answer, tokens (input, cached, output, reasoning) and cost
 
 ```bash
 python cli.py "Can I return opened headphones?"                      # prints the trace link
-python cli.py --batch data/questions_dev.jsonl --out runs/sol_baseline.jsonl
+python cli.py --batch data/questions_dev.jsonl --out runs/sol_baseline.jsonl --model gpt-6.1-sol
                                     # all 64 traces grouped under session "sol_baseline"
 ```
 

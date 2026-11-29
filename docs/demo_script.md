@@ -197,10 +197,11 @@ Keep a **screen recording** of a good rehearsal as a last-resort backup.
 
 ## Questions to expect (honest answers)
 
-**"Is the router smarter than random?"** Not yet measurably, on these questions. Luna was right
-on nearly all 64, so almost any router that sends a few questions to Sol looks good. The saving
-comes from the price gap. The check exists for harder traffic, and the frozen test set will
-show whether it earns its place.
+**"Is the router smarter than random?"** Slightly. Sending the same number of questions to Sol
+at random costs the same, but gets 1 to 2 fewer correct answers out of 64. That held in all six
+replays, but it's too small a gap to be sure of. Luna was right on nearly all 64, so most of the
+saving comes from the price gap, not from clever choosing. The check exists for harder traffic,
+and the frozen test set will show whether it earns its place.
 
 **"Why not just use Luna for everything?"** On the dev set, always-Luna got 62 correct and 2
 partial. The router got 63 correct and 1 partial for about $0.002 more. The router is

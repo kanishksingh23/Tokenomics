@@ -48,6 +48,10 @@ ECONOMY_MODEL = os.getenv("ECONOMY_MODEL", "gpt-6-luna")
 # Technique 14, model routing (tokenomics/routing.py): with model "auto", answer with the
 # economy model first and escalate to the frontier model only when the answer looks weak.
 ROUTING_THRESHOLD = float(os.getenv("ROUTING_THRESHOLD", "0.5"))
+# The model used when none is given (CLI, batch_run.py, the app). "auto" = routing, the default
+# since 2026-11-30 (replay: -92% cost vs always-Sol, 0 wrong). Experiments that need one fixed
+# model pass --model explicitly; DEFAULT_MODEL=gpt-6.1-sol restores the old default.
+DEFAULT_MODEL = os.getenv("DEFAULT_MODEL", "auto")
 # Technique 11: "flex" sends live calls on OpenAI's half-price, slower tier (may be refused at
 # busy times; then the call is retried at Standard). Batch runs use batch_run.py instead.
 SERVICE_TIER = os.getenv("SERVICE_TIER", "standard").strip().lower() or "standard"

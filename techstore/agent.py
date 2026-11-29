@@ -208,7 +208,7 @@ class SupportAgent:
                  layout: str | None = None, context_margin: float | None = None,
                  passage_margin: float | None = None, limits: bool | None = None,
                  service_tier: str | None = None, defer_calls: bool = False):
-        self.model = model or config.FRONTIER_MODEL
+        self.model = model or config.DEFAULT_MODEL
         # model "auto": technique 14, the router picks the model per question.
         self.router = make_router() if self.model == "auto" else None
         self.reasoning_effort = reasoning_effort or config.REASONING_EFFORT
