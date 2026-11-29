@@ -40,7 +40,7 @@ from fastapi.responses import JSONResponse
 
 from tokenomics import techniques, tracing
 from tokenomics.keys import KeyStore
-from tokenomics.pricing import PRICING, price
+from tokenomics.pricing import PRICING, price, usage_numbers
 from tokenomics.response_cache import ResponseCache, namespace_key
 from tokenomics.routing import Router
 from tokenomics.spending_limits import SpendingLimits, estimate_cost
@@ -118,6 +118,19 @@ def _completion(model: str, text: str, usage: dict, finish: str = "stop") -> dic
             "usage": usage}
 
 
+def _billed_tier(out: dict, note: dict) -> str | None:
+    """The service tier the provider says it used (e.g. "flex", half price). An unknown tier
+    is billed as Standard and flagged in the response note rather than failing after the call."""
+    from tokenomics.pricing import TIER_FACTOR  # noqa: PLC0415
+    tier = out.get("service_tier")
+    if tier is not None and tier not in TIER_FACTOR:
+        note["service_tier_warning"] = f"unknown tier {tier!r} billed as standard"
+        return None
+    if tier:
+        note["service_tier"] = tier
+    return tier
+
+
 def mock_upstream(settings: Settings):
     """Provider stand-in: answers instantly, counts real input tokens, no network, no cost."""
     def call(request: dict) -> dict:
@@ -142,7 +155,7 @@ def openai_upstream(settings: Settings):
 
     def call(request: dict) -> dict:
         extra = {k: request[k] for k in ("verbosity", "response_format", "tools", "tool_choice",
-                                          "stop", "seed", "top_p") if k in request}
+                                          "stop", "seed", "top_p", "service_tier") if k in request}
         resp, _ = chat_completion(
             client, request["model"], request["messages"],
             max_tokens=request.get("max_completion_tokens") or request.get("max_tokens")
@@ -153,14 +166,7 @@ def openai_upstream(settings: Settings):
     return call
 
 
-def _usage_numbers(usage: dict) -> tuple[int, int, int, int, int]:
-    """prompt, completion, cached, cache-written, reasoning tokens from either API's usage."""
-    details = usage.get("prompt_tokens_details") or usage.get("input_tokens_details") or {}
-    out = usage.get("completion_tokens_details") or usage.get("output_tokens_details") or {}
-    return (usage.get("prompt_tokens") or usage.get("input_tokens") or 0,
-            usage.get("completion_tokens") or usage.get("output_tokens") or 0,
-            details.get("cached_tokens") or 0, details.get("cache_write_tokens") or 0,
-            out.get("reasoning_tokens") or 0)
+_usage_numbers = usage_numbers       # kept under the old name for existing callers
 
 
 def create_app(settings: Settings | None = None, upstream=None, keys: KeyStore | None = None):
@@ -331,8 +337,9 @@ def create_app(settings: Settings | None = None, upstream=None, keys: KeyStore |
                     gen.update(level="ERROR", status_message=str(exc)[:300])
                     return _error(status, f"provider error: {str(exc)[:300]}", "upstream_error")
                 pt, ct, ca, cw, rt = _usage_numbers(out.get("usage") or {})
-                cost = price(req["model"], pt, ct, ca, cw) + summary_cost[0]
-                usage, cost_split = tracing.usage_and_cost(req["model"], pt, ct, ca, rt, cw)
+                tier = _billed_tier(out, note)
+                cost = price(req["model"], pt, ct, ca, cw, tier) + summary_cost[0]
+                usage, cost_split = tracing.usage_and_cost(req["model"], pt, ct, ca, rt, cw, tier)
                 gen.update(output=out["choices"][0]["message"].get("content"), usage_details=usage,
                            cost_details=cost_split or None)
             if limits is not None:
@@ -363,8 +370,10 @@ def create_app(settings: Settings | None = None, upstream=None, keys: KeyStore |
                             gen2.update(level="ERROR", status_message=str(exc)[:300])
                         if out2 is not None:
                             pt2, ct2, ca2, cw2, rt2 = _usage_numbers(out2.get("usage") or {})
-                            cost2 = price(req2["model"], pt2, ct2, ca2, cw2)
-                            usage2, split2 = tracing.usage_and_cost(req2["model"], pt2, ct2, ca2, rt2, cw2)
+                            tier2 = _billed_tier(out2, note)
+                            cost2 = price(req2["model"], pt2, ct2, ca2, cw2, tier2)
+                            usage2, split2 = tracing.usage_and_cost(req2["model"], pt2, ct2, ca2, rt2,
+                                                                    cw2, tier2)
                             gen2.update(output=out2["choices"][0]["message"].get("content"),
                                         usage_details=usage2, cost_details=split2 or None)
                     if out2 is not None:

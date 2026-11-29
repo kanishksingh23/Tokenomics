@@ -82,6 +82,11 @@ Environment variables `TOKENOMICS_<NAME>` for every field of `gateway.Settings`,
 GPT-6 requests that set none; `off` to disable), `TOKENOMICS_STATE_DIR` (`.tokenomics`),
 `TOKENOMICS_KEYS` (`gateway_keys.json`), plus `OPENAI_API_KEY` for the provider.
 
+**Flex tier:** a request with `"service_tier": "flex"` is passed to OpenAI as is, and billed at the tier
+OpenAI reports using (Flex is half price); the response's `tokenomics.service_tier` says which. The
+Batch API is not proxied by the gateway: use `tokenomics/batch.py` (or TechStore's `batch_run.py`)
+directly against OpenAI.
+
 **Model routing:** send `"model": "auto"` and the gateway answers with `TOKENOMICS_ROUTING_ECONOMY`
 (`gpt-6-luna`) first, escalating once to `TOKENOMICS_ROUTING_FRONTIER` (`gpt-6.1-sol`) when the answer
 looks weak (`TOKENOMICS_ROUTING_THRESHOLD`, 0.5). Send `X-Tokenomics-Conversation: <chat id>` to keep an

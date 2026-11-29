@@ -84,6 +84,18 @@ polite refusal at 100%, max 20 requests per minute. Settings in `config.py` / `.
 python cli.py --client alice "How do I reset my password?"
 ```
 
+### Half price for non-urgent work (Batch API and Flex)
+
+```bash
+python batch_run.py start --batch data/questions_dev.jsonl --out runs/<date>_batch/sol.jsonl --model gpt-6.1-sol
+python batch_run.py status  --out runs/<date>_batch/sol.jsonl     # until it says completed (within 24 h)
+python batch_run.py collect --out runs/<date>_batch/sol.jsonl     # writes the same JSONL as cli.py --batch
+python batch_run.py start --mock --batch data/questions_dev.jsonl --out /tmp/x.jsonl   # free rehearsal
+python cli.py --service-tier flex "Is delivery free?"            # one live call on the half-price Flex tier
+```
+
+Each answer records `cost_usd` (what it cost) and `cost_usd_standard` (the same tokens at normal prices).
+
 ### Model routing
 
 ```bash

@@ -21,6 +21,7 @@ from pathlib import Path
 import config
 from retriever import Doc, build_retriever, load_docs
 from tokenomics import techniques, tracing
+from tokenomics.pricing import usage_numbers
 from tokenomics.tokens import MSG_OVERHEAD as _MSG_OVERHEAD
 from tokenomics.tokens import REPLY_PRIMING as _REPLY_PRIMING
 from tokenomics.tokens import TOKEN_COUNTER, count_tokens  # noqa: F401  (re-exported)
@@ -147,6 +148,11 @@ class Answer:
     first_model: str | None = None
     first_answer: str | None = None
     first_cost_usd: float = 0.0
+    # Technique 11: price tier actually billed ("standard", "flex" or "batch", the last two half
+    # price) and what the same tokens cost at Standard prices (results stay comparable).
+    service_tier: str = "standard"
+    cost_usd_standard: float = 0.0
+    deferred_request: dict | None = None     # batch mode: the request to send later (not sent)
 
     def to_json(self) -> str:
         return json.dumps(asdict(self), ensure_ascii=False)
@@ -200,7 +206,8 @@ class SupportAgent:
                  faq: bool | None = None, faq_drafts: bool = False, cache: bool | None = None,
                  memory: str | None = None, keep_turns: int | None = None,
                  layout: str | None = None, context_margin: float | None = None,
-                 passage_margin: float | None = None, limits: bool | None = None):
+                 passage_margin: float | None = None, limits: bool | None = None,
+                 service_tier: str | None = None, defer_calls: bool = False):
         self.model = model or config.FRONTIER_MODEL
         # model "auto": technique 14, the router picks the model per question.
         self.router = make_router() if self.model == "auto" else None
@@ -230,6 +237,13 @@ class SupportAgent:
             # stops the provider reusing its cache. Combining the two is a later step.
             raise ValueError("layout 'cache' needs memory 'off' (trimming resets cache reuse)")
         # "off" turns the provider length setting off; None means the configured default.
+        # Technique 11: "flex" asks for OpenAI's half-price, slower tier on each live call.
+        self.service_tier = (service_tier or config.SERVICE_TIER).strip().lower()
+        if self.service_tier not in ("standard", "flex"):
+            raise ValueError("service_tier must be 'standard' or 'flex' (batch runs use batch_run.py)")
+        # Batch mode (batch_run.py): everything up to the model call runs, but the request is
+        # kept in the answer (deferred_request) instead of being sent.
+        self.defer_calls = defer_calls
         self.verbosity = (None if verbosity in ("off", "none", "default")
                           else verbosity or config.VERBOSITY)
         self.top_k = top_k or config.TOP_K
@@ -526,6 +540,8 @@ class SupportAgent:
         result.memory_dropped_turns = memory["dropped_turns"]
         request = techniques.apply_length(request, self.answer_length, self.verbosity)
         request = techniques.apply_reasoning(request, self.reasoning_effort)
+        if self.service_tier == "flex":
+            request["service_tier"] = "flex"
         result.client_id = client_id
         route = None
         if self.router is not None:
@@ -536,6 +552,8 @@ class SupportAgent:
         if not self._within_limits(request, result, client_id):
             return result
         self._generate(request, result, question, context, retrieved, summary_cost[0], client_id)
+        if result.deferred_request is not None:
+            return result                  # batch mode: answered later by complete_deferred()
         if route is not None and route.tier == "economy" and not result.error:
             check = self.router.check(question, result.answer, result.finish_reason)
             result.route_uncertainty, result.route_signals = check.uncertainty, check.signals
@@ -578,6 +596,10 @@ class SupportAgent:
         messages = request["messages"]
         model = request["model"]
         self.last_request = request        # exactly what is sent (used by prompt_cache_sim.py)
+        if self.defer_calls:
+            result.deferred_request = request
+            result.memory_cost_usd = round(extra_cost, 6)
+            return
         with tracing.observation("llm", as_type="generation", model=model, input=messages,
                                  model_parameters={"max_tokens": config.MAX_TOKENS,
                                                    "reasoning_effort": self.reasoning_effort or "default",
@@ -590,7 +612,9 @@ class SupportAgent:
                                                                     model=model)
                 result.answer = answer
                 result.prompt_tokens, result.completion_tokens = pt, ct
-                result.cost_usd = round(config.price(model, pt, ct), 6)
+                result.service_tier = self.service_tier
+                result.cost_usd = round(config.price(model, pt, ct, tier=self.service_tier), 6)
+                result.cost_usd_standard = round(config.price(model, pt, ct), 6)
                 result.cost_is_estimate = True
             else:
                 self._call_model(request, result)
@@ -598,11 +622,13 @@ class SupportAgent:
             # The summary call (memory mode "summary") is part of what this answer cost.
             result.memory_cost_usd = round(extra_cost, 6)
             result.cost_usd = round(result.cost_usd + extra_cost, 6)
+            result.cost_usd_standard = round(result.cost_usd_standard + extra_cost, 6)
             if self.limits is not None:
                 self.limits.record(client_id, result.cost_usd)      # the actual cost
             usage, cost = tracing.usage_and_cost(
                 model, result.prompt_tokens, result.completion_tokens,
-                result.cached_prompt_tokens, result.reasoning_tokens, result.cache_write_tokens)
+                result.cached_prompt_tokens, result.reasoning_tokens, result.cache_write_tokens,
+                result.service_tier)
             gen.update(output=result.answer if not result.error else None,
                        usage_details=usage, cost_details=cost or None,
                        level="ERROR" if result.error else "DEFAULT",
@@ -635,16 +661,69 @@ class SupportAgent:
             result.route_suppressed = f"frontier failed, economy answer kept: {second.error[:120]}"
             result.cost_usd = round(result.cost_usd + second.cost_usd, 6)
             return
+        self._merge_escalation(result, second)
+
+    @staticmethod
+    def _merge_escalation(result: Answer, second: Answer) -> None:
+        """The frontier answer replaces the economy one; both calls' tokens and costs count."""
         result.escalated = True
         result.first_model, result.first_answer = result.model, result.answer
         result.first_cost_usd = result.cost_usd
-        result.model, result.answer, result.finish_reason = frontier, second.answer, second.finish_reason
+        result.model, result.answer, result.finish_reason = second.model, second.answer, second.finish_reason
         for f in ("prompt_tokens", "cached_prompt_tokens", "cache_write_tokens",
                   "completion_tokens", "reasoning_tokens"):
             setattr(result, f, getattr(result, f) + getattr(second, f))
         result.cost_usd = round(result.cost_usd + second.cost_usd, 6)
+        result.cost_usd_standard = round(result.cost_usd_standard + second.cost_usd_standard, 6)
         result.latency_ms = round(result.latency_ms + second.latency_ms, 1)
         result.temperature_used = second.temperature_used
+
+    # ------------------------------------------------------------------ batch mode (technique 11)
+    def _fill_from_body(self, result: Answer, model: str, body: dict | None, error: str | None,
+                        tier: str) -> None:
+        """Fill an answer from a raw Chat Completions response (a batch output line)."""
+        result.model, result.service_tier = model, tier
+        result.deferred_request = None
+        if error or not body:
+            result.error = error or "no response"
+            return
+        choice = (body.get("choices") or [{}])[0]
+        result.answer = ((choice.get("message") or {}).get("content") or "").strip()
+        result.finish_reason = choice.get("finish_reason")
+        pt, ct, ca, cw, rt = usage_numbers(body.get("usage"))
+        result.prompt_tokens, result.completion_tokens = pt, ct
+        result.cached_prompt_tokens, result.cache_write_tokens, result.reasoning_tokens = ca, cw, rt
+        result.cost_usd = round(config.price(model, pt, ct, ca, cw, tier) + result.memory_cost_usd, 6)
+        result.cost_usd_standard = round(config.price(model, pt, ct, ca, cw) + result.memory_cost_usd, 6)
+        result.latency_ms = 0.0            # a batch has no per-request latency
+        if self.limits is not None:
+            self.limits.record(result.client_id, result.cost_usd)
+
+    def complete_deferred(self, result: Answer, request: dict, body: dict | None,
+                          error: str | None = None, tier: str = "batch") -> dict | None:
+        """Batch round 1: fill `result` from its response. With routing, check the economy
+        answer as a live call would; returns the frontier request to send in round 2 if it
+        should escalate, else None."""
+        self._fill_from_body(result, request["model"], body, error, tier)
+        if (self.router is None or result.error or result.route_tier != "economy"):
+            return None
+        check = self.router.check(result.question, result.answer, result.finish_reason)
+        result.route_uncertainty, result.route_signals = check.uncertainty, check.signals
+        result.route_suppressed = check.suppressed_by
+        return {**request, "model": self.router.frontier} if check.escalate else None
+
+    def complete_escalation(self, result: Answer, request: dict, body: dict | None,
+                            error: str | None = None, tier: str = "batch") -> None:
+        """Batch round 2: merge the frontier answer into `result` (or keep the economy one)."""
+        second = Answer(question=result.question, answer="", model=request["model"],
+                        client_id=result.client_id)
+        self._fill_from_body(second, request["model"], body, error, tier)
+        if second.error:
+            result.route_suppressed = f"frontier failed, economy answer kept: {second.error[:120]}"
+            result.cost_usd = round(result.cost_usd + second.cost_usd, 6)
+            result.cost_usd_standard = round(result.cost_usd_standard + second.cost_usd_standard, 6)
+            return
+        self._merge_escalation(result, second)
 
     def _gateway_headers(self, result: Answer) -> dict | None:
         """Hints for the Tokenomics gateway (ignored by any other server): the customer's own
@@ -668,6 +747,7 @@ class SupportAgent:
                 max_tokens=config.MAX_TOKENS, temperature=config.TEMPERATURE,
                 reasoning_effort=request.get("reasoning_effort"),
                 verbosity=request.get("verbosity"),
+                service_tier=request.get("service_tier"),
                 extra_headers=self._gateway_headers(result),
             )
             result.answer = (resp.choices[0].message.content or "").strip()
@@ -689,7 +769,12 @@ class SupportAgent:
                 result.prompt_tokens = u.prompt_tokens
                 result.cached_prompt_tokens = cached
                 result.completion_tokens = u.completion_tokens
+                # Bill the tier the provider says it used ("flex" may fall back to "default").
+                tier = getattr(resp, "service_tier", None) or request.get("service_tier") or "standard"
+                result.service_tier = "standard" if tier == "default" else tier
                 result.cost_usd = round(config.price(
+                    request["model"], u.prompt_tokens, u.completion_tokens, cached, written, tier), 6)
+                result.cost_usd_standard = round(config.price(
                     request["model"], u.prompt_tokens, u.completion_tokens, cached, written), 6)
             # Through the gateway: it reports who answered (model or cache), the model it
             # actually used (spending limits may downgrade) and the true cost.
@@ -708,5 +793,9 @@ class SupportAgent:
                 # The gateway's spending limit: show the customer the same polite message.
                 result.answer, result.served_by, result.via_gateway = LIMIT_REACHED, "limit", True
                 result.limit_action, result.limit_reason = "refuse", "gateway spending limit"
+                return
+            if getattr(exc, "status_code", None) == 429 and request.get("service_tier") == "flex":
+                # Flex capacity unavailable (not charged): answer at Standard instead.
+                self._call_model({k: v for k, v in request.items() if k != "service_tier"}, result)
                 return
             result.error = f"{type(exc).__name__}: {exc}"

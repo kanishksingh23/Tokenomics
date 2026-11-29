@@ -60,6 +60,9 @@ def main() -> int:
                     help="cache: fixed instructions first, documents last (provider prompt caching). "
                          "Default: classic for single questions; cache for --conversations "
                          "when memory is off")
+    ap.add_argument("--service-tier", default=None, choices=["standard", "flex"],
+                    help="flex: OpenAI's half-price, slower tier for live calls (technique 11; "
+                         "for whole files at half price see batch_run.py)")
     ap.add_argument("--out", help="write results as JSONL")
     ap.add_argument("--session", help="Langfuse session that groups this run's traces "
                                       "(default for --batch: the --out file name)")
@@ -74,13 +77,15 @@ def main() -> int:
                          faq=False if args.no_faq else None, faq_drafts=args.faq_drafts,
                          cache=True if args.cache else None,
                          memory=args.memory, keep_turns=args.keep_turns, layout=args.layout,
-                         context_margin=args.context_margin, passage_margin=args.passage_margin)
+                         context_margin=args.context_margin, passage_margin=args.passage_margin,
+                         service_tier=args.service_tier)
     print(f"model={agent.model}{' (MOCK)' if agent.mock else ''}  "
           f"retriever={agent.retriever.name}  docs={len(agent.docs)}  "
           f"top_k={agent.top_k}  effort={agent.reasoning_effort or 'default'}  "
           f"prompt={agent.system_prompt_name}  length={agent.answer_length}"
           f"{'  verbosity=' + agent.verbosity if agent.verbosity else ''}"
           f"  cache={'on' if agent.cache else 'off'}  memory={agent.memory_mode}"
+          f"{'  tier=flex' if agent.service_tier == 'flex' else ''}"
           f"  layout={agent.prompt_layout}"
           f"  faq={len(agent.faq.entries) if agent.faq else 0} answers"
           f"{' (incl. drafts)' if args.faq_drafts else ''}", file=sys.stderr)

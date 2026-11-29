@@ -309,7 +309,17 @@ cache writes that were never reused, because caching is on by default.
 ### Batch API
 **What it is:** send many requests together and accept the answers later (within hours) in exchange for
 **50% off**.
-**In our project:** ideal for the big benchmark runs in Week 10, where nobody is waiting for the answers live.
+**Example:** posting a stack of letters by surface mail instead of courier: cheaper, but you wait.
+**In our project (built 2026-11-29):** `batch_run.py` turns a question file into batch files (one per model),
+submits them and collects the answers. Each request carries a **custom_id** (our question id) because answers
+come back in any order. Mock run: 64 dev questions on Sol $0.1385 → $0.0692.
+
+### Service tier and Flex processing
+**What it is:** the "speed class" of a request. **Standard** is normal; **Flex** (`service_tier="flex"`) is
+half price but slower, and at busy times OpenAI may refuse it (a refusal isn't charged).
+**Example:** a standby airline ticket: cheaper, but you fly only if there's room.
+**In our project:** `--service-tier flex`; the cost is taken from the tier OpenAI *says* it used, and a refused
+Flex call is retried at Standard. OpenAI is winding Flex down, so the Batch API is our main half-price route.
 
 ### Mock mode
 **What it is:** our pipeline runs *everything except* the real AI call and returns a fake answer. Free and instant.
@@ -1583,3 +1593,4 @@ names over made-up ones; if a fact changes (like a price or a count), update it 
 | 2026-11-18 | Added adaptive context and proxy measure; restored three headings lost in earlier edits (safety suite, FAQ shortcut, cost per correct answer). |
 | 2026-11-25 | Real-run results added to answer-length control (`verbosity`), run-to-run variation (noise floor), prompt layout, adaptive context; added taking back earlier answers. |
 | 2026-11-26 | Model routing built: added cheap-first routing, noisy-OR, replay evaluation; escalation and uncertainty score updated with what was built. |
+| 2026-11-29 | Batch API built: updated Batch API; added service tier and Flex processing. |

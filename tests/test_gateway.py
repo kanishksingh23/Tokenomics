@@ -162,3 +162,23 @@ def test_auto_routes_cheap_first_and_escalates_weak_answers(tmp_path, monkeypatc
     seen.clear()
     _ask(c, key, "How long is the return window?", model="gpt-6-luna")
     assert seen == ["gpt-6-luna"]                                 # a concrete model is honoured
+
+
+def test_flex_tier_is_passed_through_and_billed_at_half_price(tmp_path, monkeypatch):
+    monkeypatch.setattr(response_cache, "_minilm", lambda: _bow)
+    keys = KeyStore(tmp_path / "keys.json")
+    key = keys.create("app")
+    sent = []
+
+    def upstream(req):
+        sent.append(req)
+        out = _completion(req["model"], "Answer.", {"prompt_tokens": 1000, "completion_tokens": 100,
+                                                     "total_tokens": 1100})
+        out["service_tier"] = req.get("service_tier", "default")
+        return out
+    c = TestClient(create_app(Settings(upstream="mock", state_dir=":memory:", cache=False),
+                              upstream=upstream, keys=keys))
+    flex = _ask(c, key, "How long is the return window?", service_tier="flex").json()
+    std = _ask(c, key, "How long is the return window?").json()
+    assert sent[0]["service_tier"] == "flex" and flex["tokenomics"]["service_tier"] == "flex"
+    assert abs(flex["tokenomics"]["cost_usd"] - std["tokenomics"]["cost_usd"] / 2) < 1e-9

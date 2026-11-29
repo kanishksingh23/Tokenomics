@@ -84,7 +84,7 @@ def question_trace(question: str, *, model: str, retriever: str, top_k: int,
 
 def usage_and_cost(model: str, prompt_tokens: int, completion_tokens: int,
                    cached_tokens: int = 0, reasoning_tokens: int = 0,
-                   cache_write_tokens: int = 0) -> tuple[dict, dict]:
+                   cache_write_tokens: int = 0, tier: str | None = None) -> tuple[dict, dict]:
     """Token counts and USD cost in Langfuse's format, split the way they are billed."""
     cached = min(max(cached_tokens, 0), prompt_tokens)
     written = min(max(cache_write_tokens, 0), prompt_tokens - cached)
@@ -97,10 +97,11 @@ def usage_and_cost(model: str, prompt_tokens: int, completion_tokens: int,
         "output_reasoning_tokens": reasoning,
     }
     usage["total"] = sum(usage.values())
-    from tokenomics.pricing import PRICING  # noqa: PLC0415
+    from tokenomics.pricing import PRICING, tier_factor  # noqa: PLC0415
     p = PRICING.get(model)
     if not p:
         return usage, {}
+    f = tier_factor(tier)
     cost = {
         "input": usage["input"] * p["input"] / 1e6,
         "input_cached_tokens": cached * p.get("cached_input", p["input"]) / 1e6,
@@ -109,6 +110,7 @@ def usage_and_cost(model: str, prompt_tokens: int, completion_tokens: int,
         "output": usage["output"] * p["output"] / 1e6,
         "output_reasoning_tokens": reasoning * p["output"] / 1e6,
     }
+    cost = {k: v * f for k, v in cost.items()}
     cost["total"] = sum(cost.values())
     return usage, cost
 

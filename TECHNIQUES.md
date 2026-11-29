@@ -277,11 +277,36 @@ memory is off; single questions keep the classic layout their 64-question result
 
 ---
 
-## 11. Batch API ⏳ not built
+## 11. Batch API and Flex ✅ built; live check pending
 
-**Attacks:** the price of non-urgent work: OpenAI charges **50% less** for requests sent in bulk
-with answers within hours. Not for live chat, but ideal for our own test runs and the final
-benchmark. Built when credits return.
+**Attacks:** the **price** of work nobody is waiting for. OpenAI charges **exactly half** of every
+token (input, cached input, cache writes, output) in two ways:
+
+| | Batch API | Flex |
+|---|---|---|
+| How | Send a whole file of requests; answers within 24 hours | A normal request with `service_tier="flex"` |
+| Waits | Hours (often less) | Seconds, slower than usual; sometimes refused at busy times (not charged) |
+| Good for | Test runs and benchmarks | Live but non-urgent calls |
+| Limits | One model per file, 50,000 requests, 200 MB; results in any order | Being wound down by OpenAI; not on newer models |
+
+**How it works in our project:**
+- `batch_run.py start` runs the whole TechStore pipeline (FAQ shortcut, retrieval, adaptive
+  context, prompt, routing) but **keeps each request instead of sending it**, writes one batch
+  file per model and submits it; `status` and `collect` follow. FAQ answers need no batch.
+  With routing, Luna's weak answers go out in a **second batch round** to Sol.
+- Results are the same JSONL as a live run, so `quality_check.py` works unchanged. Each answer
+  records **both** what it cost (half price) and what the same tokens cost live
+  (`cost_usd_standard`), so batch and live runs stay comparable. The pre-registration requires
+  final costs at standard prices.
+- The app's daily spending cap is checked for the whole batch before it is submitted.
+- Flex: `--service-tier flex` (CLI) or `SERVICE_TIER=flex`; the gateway passes `service_tier`
+  through and bills the tier OpenAI reports. If Flex is refused, the call is retried at Standard.
+
+**Measured (mock, no cost):** the 64 dev questions on Sol: $0.1385 at standard prices → **$0.0692**
+in a batch; 3 answered by the FAQ without any call.
+
+**Status:** `tokenomics/batch.py`, `techstore/batch_run.py`, price tiers in `tokenomics/pricing.py`.
+A small live check is in `techstore/runs/PENDING_CREDITS.md` (row 11).
 
 ---
 
@@ -376,7 +401,7 @@ were never cached, and limit refusals reached the customer as a polite message.
 | 8 | FAQ shortcut | Common questions | −3.8% tokens on a hard set; 8 ms | ✅ Awaiting approval |
 | 9 | Conversation memory | Chat history | −24% at 10 turns, −46% at 20 (simulated); no context lost | ✅ Available, off |
 | 10 | Prompt caching | Price of repeats | Cache layout −26.5% on long chats (real), 26/26 | ✅ Chat default |
-| 11 | Batch API | Price, offline work | −50% on test runs | ⏳ |
+| 11 | Batch API and Flex | Price, offline work | Exactly −50% per token (Batch: within 24 h; Flex: slower live calls) | ✅ Built; live check pending |
 | 12 | Spending limits | Runaway total | Caps the bill ($29 bug → $1) | ✅ Built |
 | 14 | **Model routing** (cheap-first + escalation) | **Price per token** | −88% to −92% cost vs always-Sol, 0 wrong (replay) | ✅ Built; live run pending |
 
