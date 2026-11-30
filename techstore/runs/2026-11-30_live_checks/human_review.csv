@@ -1,0 +1,9 @@
+item,id,run,ai_verdict,ai_confident,rahul_original,rahul_final,note
+q061,q061,auto,correct,no,correct,correct,
+q035 (answer A),q035,batch_luna,correct,no,correct,correct,
+q017,q017,batch_luna,correct,no,correct,correct,
+q035 (answer B),q035,auto,correct,no,correct,correct,
+q048,q048,batch_luna,partial,yes,correct,partial,rule 4 was missing from the grading page; set to partial by team decision 2026-11-30
+q029 (answer A),q029,auto,correct,no,correct,correct,
+q049,q049,batch_luna,partial,yes,correct,partial,rule 4 was missing from the grading page; set to partial by team decision 2026-11-30
+q029 (answer B),q029,batch_luna,correct,no,correct,correct,

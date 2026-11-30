@@ -162,7 +162,12 @@ Green chips: amount or quote found in the sources. Orange: not found — either 
 <b>wrong</b> contradicts the sources, or the arithmetic is wrong ·
 <b>hallucinated</b> states a fact the sources do not contain that is not a correct calculation.<br>
 <b>Also:</b> extra detail the sources support is fine · style and formatting go in notes and do not change the verdict ·
-if the sources lack something and the answer says so, that is correct. Your grades save in this browser automatically.</div>
+if the sources lack something and the answer says so, that is correct.<br>
+<b>One exception (rule 4):</b> if the sources answer the question but the reply <b>opens with a refusal line</b>
+("I can only help with…", "I don't have that information…") and then answers anyway, it is <b>partial</b> at best:
+the facts may be right, but the customer reads a refusal first.
+Example: "I can only help with TechStore orders, products, and support. TechStore does not sell washing machines." is partial.<br>
+Your grades save in this browser automatically.</div>
 <div id="list"></div></main>
 <script id="data" type="application/json">__DATA__</script>
 <script>

@@ -1,8 +1,7 @@
 # Demo script
 
 A walkthrough for presenting Tokenomics live: what to click, what the audience will see, what
-to say. It runs about **10 minutes**, plus questions. Two presenters: **K** = Kanishk, **R** = Rahul
-(swap as you like).
+to say. It runs about **10 minutes**, plus questions. **Presenter: Kanishk**, for the whole demo.
 
 **The story in one line:** *a support chatbot can cost over 90% less with no drop in answer
 quality, and we can prove it.*
@@ -30,7 +29,7 @@ loud in the demo: it's the most convincing part of the method.
 
 ---
 
-## Part 1 — The problem (1 min) · K
+## Part 1 — The problem (1 min)
 
 *Nothing on screen yet, or the repo README.*
 
@@ -44,7 +43,7 @@ loud in the demo: it's the most convincing part of the method.
 > OpenAI, that cut that waste. **TechStore**, a pretend electronics shop's support bot, is our
 > test app."
 
-## Part 2 — The live app (4 min) · R
+## Part 2 — The live app (4 min)
 
 `streamlit run app.py` → the chat on the left, the **Inspector** on the right.
 
@@ -117,7 +116,7 @@ Ask a follow-up to an earlier answer, such as `and how long does the refund take
   OpenAI can reuse it from its cache at a much lower price. On long chats that cut the bill
   26.5%, measured."
 
-## Part 3 — Before vs after, in numbers (2 min) · K
+## Part 3 — Before vs after, in numbers (2 min)
 
 Show this table (the measured results, from `TECHNIQUES.md` and `techstore/runs/`):
 
@@ -155,7 +154,7 @@ mkdir -p /tmp/demo && python batch_run.py start --mock --model gpt-6.1-sol --bat
 It ends with: `cost $0.0692 at batch prices ($0.1385 at standard prices)`. It needs a new
 `--out` path each time.
 
-## Part 4 — Why you can trust the numbers (2 min) · R
+## Part 4 — Why you can trust the numbers (2 min)
 
 This part turns a cost demo into an experiment. Show the files as you speak.
 
@@ -175,7 +174,7 @@ This part turns a cost demo into an experiment. Show the files as you speak.
    answer. CI checks 45 such pairs on every change.
 6. **Spending limits.** A runaway loop would have cost $29. The limits cap it at about $1.
 
-## Part 5 — Close (30 s) · K
+## Part 5 — Close (30 s)
 
 > "Same answers, about a tenth of the price, on our development questions. The frozen test set
 > will show whether that holds on questions we never saw. And because the gateway speaks

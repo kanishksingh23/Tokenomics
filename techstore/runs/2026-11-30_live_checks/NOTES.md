@@ -78,3 +78,23 @@ Files: `batch_luna.jsonl` (answers), `batch_luna.check.csv`, `batch_luna.judge.m
 ## Spend today
 
 ≈ **$0.017**: routing $0.0121, batch $0.0043, Flex $0.00004, setup ping < $0.001.
+
+## Human check of the AI grades (Rahul, 2026-11-30)
+
+The 8 AI grades marked "not fully confident" or "needs a human" (q017, q029 ×2, q035 ×2, q048, q049,
+q061) were graded blind by Rahul on a shared grading page: answers shuffled, labelled only "answer
+A/B", costs and run names hidden. Results in `human_review.csv`.
+
+- **6 of 8 agree:** Rahul confirmed "correct" on every answer the AI had marked correct but not
+  confident. Those six are now human-confirmed.
+- **q048 and q049 (batch, Luna only):** the AI said partial (rubric rule 4: the reply opens with
+  the refusal line, then answers); Rahul said correct. The cause was ours: **the grading page listed
+  rules 1–3 but not rule 4**, and rule 2 ("style does not change the verdict") pointed the other
+  way. The team (Kanishk) decided on 2026-11-30 that both are partial under rule 4 as written;
+  `human_review.csv` keeps Rahul's original verdict next to the final one.
+- **Fix:** both grading pages (`grading_hosted.py`, `grading_view.py`) now state rule 4 with the
+  washing-machine example, so human and AI graders work from the same rubric in the final grading.
+- With routing on, neither answer reaches a customer as graded: q048 was escalated to Sol (clean
+  answer), and on q049 Luna answered without the refusal line in the routing run.
+- Lesson for the final run: give every grader the full rubric (all four rules) before grading, so
+  the κ ≥ 0.6 check measures the AI grader, not differences in instructions.

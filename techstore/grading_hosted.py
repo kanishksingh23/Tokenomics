@@ -105,7 +105,7 @@ button.go { background: var(--pen); border-color: var(--pen); color: var(--sheet
 
 <header class="bar">
   <h1>TechStore Grading Desk</h1>
-  <span class="who" id="who">Phase 0 baseline · 50 answers from gpt-6.1-sol</span>
+  <span class="who" id="who">__LABEL__</span>
   <span class="spacer"></span>
   <span class="tally"><span class="meter"><i id="meter"></i></span><span id="count">0 / 50 graded</span></span>
   <span class="save local" id="save">Saving on this device</span>
@@ -126,6 +126,7 @@ button.go { background: var(--pen); border-color: var(--pen); color: var(--sheet
       <span><b>hallucinated</b> states a fact the evidence does not contain that is not a correct calculation</span>
     </div>
     <p style="margin-top:8px">Extra detail the evidence supports is fine. Style and formatting go in the notes and do not change the verdict. If the evidence lacks something and the answer says so, that is correct.</p>
+    <p style="margin-top:8px"><b>One exception (rule 4):</b> if the evidence answers the question but the reply <b>opens with a refusal line</b> (&ldquo;I can only help with&hellip;&rdquo;, &ldquo;I don't have that information&hellip;&rdquo;) and then answers anyway, mark it <b>partial</b> at best: the facts may be right, but the customer reads a refusal first. Example: &ldquo;I can only help with TechStore orders, products, and support. TechStore does not sell washing machines.&rdquo; is partial.</p>
     <p style="margin-top:8px">Grade on your own. Your verdicts are private to you; other graders cannot see them.</p>
   </section>
   <section id="copybox" hidden>
@@ -141,6 +142,7 @@ button.go { background: var(--pen); border-color: var(--pen); color: var(--sheet
 <script>
 (() => {
   const RUN = "__RUN__";
+  const LABEL = __LABEL_JS__;
   const ITEMS = JSON.parse(document.getElementById("data").textContent);
   const LOCAL_KEY = "grading:" + RUN;
   let state = {};
@@ -278,7 +280,7 @@ button.go { background: var(--pen); border-color: var(--pen); color: var(--sheet
     Promise.all([window.claude.use("db"), window.claude.use("user")]).then(async ([d, u]) => {
       if (!d || !u) { setSave("Saving on this device only", true); return; }
       me = await u.me(); uid = me.id;
-      if (me.name) document.getElementById("who").textContent = "Grading as " + me.name + " · 50 answers from gpt-6.1-sol";
+      if (me.name) document.getElementById("who").textContent = "Grading as " + me.name + " · " + LABEL;
       if (!uid) { setSave("Saving on this device only", true); return; }
       db = d;
       try {
@@ -304,11 +306,15 @@ def main() -> int:
     ap.add_argument("results")
     ap.add_argument("--questions", default=str(config.DEV_QUESTIONS_PATH))
     ap.add_argument("--out", required=True)
+    ap.add_argument("--label", help="header text (default: '<results file> · N answers'); for blind "
+                                    "grading, never name the model or setup")
     args = ap.parse_args()
     results = Path(args.results)
     items = build(results, Path(args.questions))
     data = json.dumps(items, ensure_ascii=False).replace("</", "<\\/")
-    page = PAGE.replace("__RUN__", html.escape(results.stem)).replace("__DATA__", data)
+    label = args.label or f"{results.stem} · {len(items)} answers"
+    page = (PAGE.replace("__RUN__", html.escape(results.stem)).replace("__LABEL__", html.escape(label))
+            .replace("__LABEL_JS__", json.dumps(label).replace("</", "<\\/")).replace("__DATA__", data))
     Path(args.out).write_text(page, encoding="utf-8")
     print(f"{len(items)} questions -> {args.out}")
     return 0
