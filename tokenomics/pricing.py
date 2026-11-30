@@ -1,7 +1,9 @@
 """Model prices and the cost of one call.
 
-$ per 1M tokens, Standard tier, short context. Verified 2026-10-03 against
-developers.openai.com/api/docs/pricing; model ids verified on the account's Limits page.
+$ per 1M tokens, Standard tier, short context (<= 272K input tokens). First verified 2026-10-03,
+re-checked 2026-11-30 against developers.openai.com/api/docs/pricing: unchanged (the "cache_write"
+column is the page's "30m write"; a 12-hour cache write, 2x input, is not used). Model ids verified
+on the account's Limits page.
 
 Batch and Flex tiers (read 2026-11-29): exactly 50% of every column, including cached input
 and cache writes, for both GPT-6 models we use. Batch = requests sent in bulk, answered within
@@ -29,7 +31,7 @@ PRICING = {
     "gpt-6-luna":  {"input": 0.10,  "cached_input": 0.01, "cache_write": 0.125, "output": 0.50},
     "gpt-6-astra": {"input": 10.00, "cached_input": 1.00, "cache_write": 12.50, "output": 50.00},
 }
-PRICING_AS_OF = "2026-10-03"
+PRICING_AS_OF = "2026-11-30"
 WARN_AFTER_DAYS = 60     # heads-up: re-check soon (and always before a final run)
 STALE_AFTER_DAYS = 90    # the design's limit (Tokenomics.md): CI fails beyond this
 

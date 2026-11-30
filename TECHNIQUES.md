@@ -278,7 +278,7 @@ memory is off; single questions keep the classic layout their 64-question result
 
 ---
 
-## 11. Batch API and Flex ✅ built; live check pending
+## 11. Batch API and Flex ✅ built; confirmed live
 
 **Attacks:** the **price** of work nobody is waiting for. OpenAI charges **exactly half** of every
 token (input, cached input, cache writes, output) in two ways:
@@ -306,8 +306,13 @@ token (input, cached input, cache writes, output) in two ways:
 **Measured (mock, no cost):** the 64 dev questions on Sol: $0.1385 at standard prices → **$0.0692**
 in a batch; 3 answered by the FAQ without any call.
 
+**Measured live (2026-11-30):** the 64 dev questions on Luna as a real batch: accepted, finished in
+about 45 minutes, 0 failed, **$0.0043 against $0.0085** at standard prices (exactly half), quality
+within run-to-run noise of a live run (60 correct + 4 partial vs 62 + 2). One Flex call: exactly half
+price but 9.8 s instead of ~1.9 s. A batch's latency is queue time, so the final run (which reports
+response times) runs live. Details: `techstore/runs/2026-11-30_live_checks/NOTES.md`.
+
 **Status:** `tokenomics/batch.py`, `techstore/batch_run.py`, price tiers in `tokenomics/pricing.py`.
-A small live check is in `techstore/runs/PENDING_CREDITS.md` (row 11).
 
 ---
 
@@ -363,8 +368,13 @@ the fair number comes from Rahul's fresh test questions.
 
 **Status:** `tokenomics/routing.py`; `routing_replay.py`. **TechStore's default model since 2026-11-30**
 (`DEFAULT_MODEL=auto`: CLI, `batch_run.py`, demo); experiments that need one fixed model pass `--model`. In the
-gateway, apps opt in per request with `"model": "auto"` (a request naming a model gets that model). A live
-run is in `techstore/runs/PENDING_CREDITS.md` (row 10).
+gateway, apps opt in per request with `"model": "auto"` (a request naming a model gets that model).
+
+**Measured live (2026-11-30):** the 64 dev questions with routing on: **$0.0121** (Sol + techniques: $0.1242,
+**−90%**); 59 answered by Luna, 2 escalated to Sol (both "refused, then answered"), 3 by the FAQ shortcut;
+0 errors; median 1.86 s against Sol's 2.5 s; **64 correct** (AI draft grades). Routing saves money, not
+tokens: 51,423 tokens against Sol's 47,166 (+9%), because Luna thinks before answering. Details:
+`techstore/runs/2026-11-30_live_checks/NOTES.md`.
 
 ---
 
@@ -404,9 +414,9 @@ were never cached, and limit refusals reached the customer as a polite message.
 | 8 | FAQ shortcut | Common questions | −3.8% tokens on a hard set; 8 ms | ✅ On (23/23 approved) |
 | 9 | Conversation memory | Chat history | −24% at 10 turns, −46% at 20 (simulated); no context lost | ✅ Available, off |
 | 10 | Prompt caching | Price of repeats | Cache layout −26.5% on long chats (real), 26/26 | ✅ Chat default |
-| 11 | Batch API and Flex | Price, offline work | Exactly −50% per token (Batch: within 24 h; Flex: slower live calls) | ✅ Built; live check pending |
+| 11 | Batch API and Flex | Price, offline work | Exactly −50% per token; confirmed live ($0.0085 → $0.0043) | ✅ Built; confirmed live |
 | 12 | Spending limits | Runaway total | Caps the bill ($29 bug → $1) | ✅ Built |
-| 14 | **Model routing** (cheap-first + escalation) | **Price per token** | −88% to −92% cost vs always-Sol, 0 wrong (replay) | ✅ Default; live run pending |
+| 14 | **Model routing** (cheap-first + escalation) | **Price per token** | −88% to −92% (replay); **−90% live**, 64/64 (AI drafts) | ✅ Default; confirmed live |
 
 Techniques 1–12 mostly cut **tokens**; together their saving is meaningful but moderate (Sol −16% from
 adaptive context + `verbosity=low`). **Routing** attacks the largest lever, the **20× price gap** between Sol

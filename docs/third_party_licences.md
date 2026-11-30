@@ -1,8 +1,8 @@
 # Licences and ownership check
 
 Checked 2026-11-29. The question this answers: **may we use, publish and host everything in
-this repository?** Short answer: **yes.** Every component allows it. There is one small fix
-for us (the copyright line, see "Action items" below), plus a few points to keep in mind.
+this repository?** Short answer: **yes.** Every component allows it. A few points to keep in
+mind are listed under "Action items" below.
 
 A *licence* is the permission the owner of a piece of work gives others to use it. *Permissive*
 licences (MIT, BSD, Apache) let anyone use, change and share the work, even commercially,
@@ -108,11 +108,9 @@ the image from our Dockerfile, so we hand out nothing.
 
 ## Action items
 
-1. **Copyright line (our decision).** `LICENSE` names only Kanishk Singh. Rahul's PR
-   contributions (test set, repeat set, FAQ review, retriever dropdown) are also under MIT,
-   because contributions to an MIT project are, by convention, made under the same licence. To credit
-   both, change the line to `Copyright (c) 2026 Kanishk Singh and Rahul <surname>` (Rahul's
-   full name is needed), or to `Kanishk Singh and contributors`.
+1. **Copyright line: done (30 Nov 2026).** `LICENSE` now reads `Copyright (c) 2026 Kanishk Singh
+   and Rahul Kumar`, crediting Rahul's contributions (test set, repeat set, FAQ review, retriever
+   dropdown), which are under MIT like the rest of the code.
 2. **Re-check before adding a dependency.** Look up its licence on PyPI. Avoid GPL/AGPL in
    `tokenomics/`, because a GPL dependency would require the whole product package to be
    GPL-compatible.
