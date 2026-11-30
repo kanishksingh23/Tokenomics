@@ -148,7 +148,7 @@ disable). App-side only: the gateway never sees how an app picks its documents.
 
 ---
 
-## 6. Prompt compression ❓ waiting for the mentor's decision
+## 6. Prompt compression ❌ out (mentor's decision, 30 Nov 2026)
 
 **Would attack:** the documents, by squeezing out words. A small free model (Microsoft's
 LLMLingua) runs on our side: "TechStore accepts returns within 30 days of delivery" becomes
@@ -157,7 +157,9 @@ LLMLingua) runs on our side: "TechStore accepts returns within 30 days of delive
 **The risk for us:** technique 4 showed our short documents are fragile; compression could drop
 "not" or a number. It would go through the same proxy measure first.
 
-**Status:** not built.
+**Status:** not built, and won't be. The mentor decided on 30 Nov 2026 to leave it out: our
+prompts are already short (about 660 tokens), so there is little left to squeeze, and technique 4
+showed the risk.
 
 ---
 
@@ -409,7 +411,7 @@ were never cached, and limit refusals reached the customer as a polite message.
 | 3 | Answer-length control | Visible output | `verbosity=low`: Sol −5.5% cost, 64/64 | ✅ Default |
 | 4 | Sentence trimming | Documents | −13% doc tokens but lost facts | ❌ Rejected |
 | 5 | Adaptive context | Documents | Sol −12.4% cost, 64/64 (−16% with #3) | ✅ Default |
-| 6 | Prompt compression | Documents | — | ❓ Mentor |
+| 6 | Prompt compression | Documents | — | ❌ Out (mentor) |
 | 7 | Safe response cache | Repeated questions | = repeat rate; 45/45 safety | ✅ Built |
 | 8 | FAQ shortcut | Common questions | −3.8% tokens on a hard set; 8 ms | ✅ On (23/23 approved) |
 | 9 | Conversation memory | Chat history | −24% at 10 turns, −46% at 20 (simulated); no context lost | ✅ Available, off |

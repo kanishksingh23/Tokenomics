@@ -163,9 +163,9 @@ This part turns a cost demo into an experiment. Show the files as you speak.
 2. **A frozen test set.** Rahul wrote 36 new questions that the system was never tuned on. A
    fingerprint (SHA-256) locks them: editing one fails our checks
    (`data/questions_test.sha256`).
-3. **Rules written before the results.** The pass/fail rules (drafted: at least 40% cheaper,
-   quality no worse than a set margin) are signed off in `docs/evaluation_protocol.md` before
-   the final run.
+3. **Rules written before the results.** The pass/fail rules (at least 40% cheaper,
+   quality no worse than a set margin) were signed off and committed in `docs/evaluation_protocol.md` on
+   30 Nov 2026, before the final run. Git's timestamp proves the order.
 4. **Fair comparisons for routing.** We also compare it with a *random* router that sends the
    same number of questions to Sol, and with an *oracle* that knows the right answer in
    advance.

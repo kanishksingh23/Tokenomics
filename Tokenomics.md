@@ -6,7 +6,7 @@
 **Status (30 Nov 2026)**: built and measured on the development questions; final measurement on the frozen test set pending  
 **Repository**: [`kanishksingh23/Tokenomics`](https://github.com/kanishksingh23/Tokenomics)  
 **License**: MIT (see [§9](#licensing--distribution-strategy))  
-**Spec Version**: 3.0 — matches what was built: 14 techniques, the gateway, cheap-first routing (default), a frozen 36-question test set and a pre-registration draft  
+**Spec Version**: 3.0 — matches what was built: 14 techniques, the gateway, cheap-first routing (default), a frozen 36-question test set and a registered evaluation protocol  
 
 ---
 
@@ -84,7 +84,7 @@ They are kept as the design record, each with a note saying what was actually bu
 | Observability | DuckDB ledger, Prometheus, Grafana, Jaeger | **Langfuse** traces with our own cost; JSONL result files; a `tokenomics` object on every gateway reply | `tokenomics/tracing.py` |
 | New techniques | — | Shorter prompt, reasoning-effort and answer-length control, adaptive context, conversation memory, prompt-caching layout, Batch/Flex, spending limits | [TECHNIQUES.md](TECHNIQUES.md) |
 | Test set | 200 frozen questions + Track B public benchmarks | **36 fresh questions** by Rahul, frozen by SHA-256 on 26 Nov 2026; 36 repeat variants; Track B open | `techstore/data/` |
-| Evaluation | TOST, five arms, cross-family judge | Pre-registration **draft**: arms A0–A3 + random and oracle computed offline, k = 3, margin 0.0625 on a 0–1 score, human κ check on 72 answers | [docs/evaluation_protocol.md](docs/evaluation_protocol.md) |
+| Evaluation | TOST, five arms, cross-family judge | Pre-registration, **registered 30 Nov 2026**: arms A0–A3 + random and oracle computed offline, k = 3, margin 0.0625 on a 0–1 score, human κ check on 72 answers | [docs/evaluation_protocol.md](docs/evaluation_protocol.md) |
 | Repository | `app/`, `benchmarks/`, `monitoring/`, `training/` | `tokenomics/` (product) + `techstore/` (test app) | [§11](#11-repository-structure--github-setup) |
 
 **Decisions in force.**
@@ -97,8 +97,8 @@ They are kept as the design record, each with a note saying what was actually bu
 7. **Defaults adopted from real runs:** short prompt, `verbosity=low`, adaptive context 0.25, cache layout for chats, FAQ shortcut on, and **routing (`model=auto`) as TechStore's default** (30 Nov 2026).
 
 **Still open.**
-- **Pre-registration sign-off** by Kanishk, Rahul and the mentor, then commit it (that sets its date) — before the final run.
-- **Mentor decisions:** the AI judge (no Anthropic key, so the cross-family judge of [§7](#judge-independence) is not available), prompt compression (technique 6), the learning loop, and Track B public benchmarks.
+- **Pre-registration: registered 30 Nov 2026**, signed by Kanishk, Rahul and the mentor ([docs/evaluation_protocol.md](docs/evaluation_protocol.md)).
+- **Mentor decisions: made 30 Nov 2026.** No GPT judge; the team chose **Claude** (helper agents, no API key needed, a different family from the GPT models under test). Prompt compression (technique 6) **out**, the learning loop **cut**, Track B public benchmarks **out**. Recorded in the pre-registration.
 - **Real-credit checks: done 30 Nov** (≈ \$0.017): live routing −90% with 0 errors, Batch and Flex exactly half price. The response-cache check moved into the final run (it uses test questions).
 - **Final run** on the 36 test questions (≈ \$0.55 + \$0.10), human grading, report, demo ([docs/demo_script.md](docs/demo_script.md)), video.
 - **University IP confirmation** ([§9](#licensing--distribution-strategy)); third-party licences are checked in [docs/third_party_licences.md](docs/third_party_licences.md).
@@ -114,7 +114,7 @@ To automatically inspect, classify, and route incoming requests to the cheapest 
 
 > **Claim discipline.** We never claim "no quality loss because $p > 0.05$." That is an absence of evidence, not evidence of absence. We claim *demonstrated non-inferiority within a declared margin*. See [§7](#statistical-protocol-non-inferiority-by-tost).
 >
-> **v3.0:** the pre-registration ([docs/evaluation_protocol.md](docs/evaluation_protocol.md), draft) states the same margin on a 0–1 answer score (correct 1, partial 0.5, wrong or hallucinated 0): $\delta = 0.25 / 4 = 0.0625$. The cost claim holds only if the **lower end of the 95% confidence interval** is at least 40%. The baseline is the same system with every technique off, always on Sol.
+> **v3.0:** the pre-registration ([docs/evaluation_protocol.md](docs/evaluation_protocol.md), registered 30 Nov 2026) states the same margin on a 0–1 answer score (correct 1, partial 0.5, wrong or hallucinated 0): $\delta = 0.25 / 4 = 0.0625$. The cost claim holds only if the **lower end of the 95% confidence interval** is at least 40%. The baseline is the same system with every technique off, always on Sol.
 
 ### What the Router Is and Isn't
 * **It is NOT a simple reverse proxy or load balancer**: It does not merely distribute traffic round-robin or blindly relay prompts.
@@ -912,13 +912,13 @@ Trace context (`traceparent`) is propagated from inbound headers so the router s
 
 A central requirement of this project is **not just claiming, but proving** the cost reduction with defensible quality evidence.
 
-> **v3.0 — the evaluation that will actually run** is fixed in the pre-registration, [docs/evaluation_protocol.md](docs/evaluation_protocol.md) (a draft until signed; it overrides this section where they differ):
+> **v3.0 — the evaluation that will actually run** is fixed in the pre-registration, [docs/evaluation_protocol.md](docs/evaluation_protocol.md) (registered 30 Nov 2026; it overrides this section where they differ):
 > * **Questions:** the 36 frozen test questions (`questions_test.jsonl`, SHA-256 in `questions_test.sha256`, frozen 26 Nov 2026); the 36 repeat variants are only for the response-cache check.
 > * **Arms:** A0 everything off on Sol (the baseline), A1 Sol + token techniques, A2 Luna + token techniques, A3 the full system (routing + FAQ shortcut). Random-at-matched-cost and oracle are computed offline from A1 and A2. Every arm runs **k = 3** times, because GPT-6 rejects `temperature`.
 > * **Claims:** C1 cost cut ≥ 40% (lower end of the 95% CI), C2 non-inferior quality within 0.0625 on a 0–1 score (lower end of the 90% CI above −0.0625). Cost is always priced at standard real-time rates, even if a run uses the Batch API.
-> * **Grading:** an AI grader with the rubric below; Kanishk and Rahul grade 72 answers blind, and the AI grades are used only if κ ≥ 0.6. Which model is the AI grader is the mentor's decision (no Anthropic key, so the cross-family rule below cannot be met yet).
+> * **Grading:** an AI grader with the rubric below; Kanishk and Rahul grade 72 answers blind, and the AI grades are used only if κ ≥ 0.6. The AI grader is **Claude**, run as helper agents (decided 30 Nov 2026: the mentor ruled out GPT). Human graders see all four rubric rules, rule 4 included.
 > * **Power, honestly:** with 36 questions, the protocol sizes what can be detected from dev-set spread (SD 0.067 for one run, 0.044 averaged over three); smaller differences are reported as not ruled out.
-> * **Not in the protocol:** Track B public benchmarks (open question for the mentor), RAGAS.
+> * **Not in the protocol:** Track B public benchmarks (out, mentor's decision 30 Nov 2026), RAGAS.
 
 ---
 
@@ -1412,7 +1412,7 @@ Every technique follows the same loop: **build → run on the 64 dev questions �
 | 12 | **Spending limits**: per-client budgets enforced before a request is sent; downgrade to the cheap model, then refuse | Runaway cost | Tokenomics | ✅ Built. **TechStore:** app cap \$5/day, client \$0.05/day (80% → Luna, 100% → refuse), 20 req/min. **Gateway defaults:** \$1/day per key, \$0.05/day per end user, \$5/day overall, 60 req/min. Runaway loop stopped at the cap (10,000 calls would cost ~\$29) |
 | 13 | **The gateway**: steps 2, 3, 5–12 behind the OpenAI-compatible endpoint; TechStore switches by one line (`OPENAI_BASE_URL`) | — (makes it a product) | Tokenomics | ✅ Built (`tokenomics/gateway.py`, FastAPI): keys (fingerprints only), safe cache, memory, spending limits, provider quirks, true cost, Langfuse. End to end: TechStore switched with two settings; cache hits $0 in 4–14 ms; private orders never cached; limits → 429 → polite message. Technique code moved into the installable `tokenomics/` package |
 | 14 | **Model routing + escalation** (Layers 2–3): Luna / Sol, plus a hosted open-weight model (Llama 3.1 8B on Groq, ~\$0.05/\$0.08 per 1M) for the easiest questions and as a backup | Price per token | Tokenomics | ✅ **Built 2026-11-26 (cheap-first):** Luna answers, simple checks on the answer, Sol once if it looks weak; `model=auto` in TechStore (**the default since 2026-11-30**) and the gateway (opt-in per request). **Replay on real graded answers (free):** −88% to −92% cost vs always-Sol, 62–64 correct, 0 wrong, 1–3 of 64 to Sol; beats random escalation, close to the oracle. Trained classifier, calibration, logprobs and the Groq model not built (too few weak answers to learn from; see `runs/2026-11-26_routing/NOTES.md`). **Live (30 Nov):** \$0.0121 for 64 questions (−90% vs Sol + techniques), 2 escalations, 0 errors, 64 correct (AI drafts) |
-| 15 | **Final proof** on the 36 fresh test questions: always-Sol, always-Luna, random-at-matched-cost, oracle, Tokenomics; human grading; cost per correct answer | — | — | ⏳ **Ready, not run.** Test set written by Rahul and **frozen 26 Nov 2026** (SHA-256); pre-registration **drafted** (`docs/evaluation_protocol.md`: arms A0–A3 + R/O, k = 3, ≈ \$0.55 + \$0.10), awaiting sign-off. Runs only on the team's go-ahead |
+| 15 | **Final proof** on the 36 fresh test questions: always-Sol, always-Luna, random-at-matched-cost, oracle, Tokenomics; human grading; cost per correct answer | — | — | ⏳ **Ready, not run.** Test set written by Rahul and **frozen 26 Nov 2026** (SHA-256); pre-registration **registered 30 Nov 2026** (`docs/evaluation_protocol.md`: arms A0–A3 + R/O, k = 3, ≈ \$0.55 + \$0.10). Runs only on the team's go-ahead |
 | 16 | Demo (Streamlit + Langfuse), report, video | — | — | 🟡 **Demo script written** (`docs/demo_script.md`, checked in mock mode); licence check (`docs/third_party_licences.md`) and price-table age check in CI done (29 Nov). Report and video after the final run |
 
 Open questions for the mentor: the AI judge; prompt compression in or out; keep or cut the learning loop of [§5](#5-the-learning-loop-offline-policy-retraining); Track B public benchmarks in or out.
@@ -1570,7 +1570,7 @@ Tokenomics/
 │   ├── ci.yml                          # lint, tests, data checks, price age, cache safety, Docker
 │   └── pricing-age.yml                 # weekly: fails once the price table is > 90 days old
 ├── docs/
-│   ├── evaluation_protocol.md          # pre-registration (draft until signed and committed)
+│   ├── evaluation_protocol.md          # pre-registration (registered 30 Nov 2026)
 │   ├── demo_script.md                  # the live demo, step by step
 │   └── third_party_licences.md         # licences of libraries, model and data
 │
@@ -1826,7 +1826,7 @@ This project builds a system that calls LLMs in loops, with retries, escalation,
 | Errors fixed | — | Luna's latency (measured 2.7 s, not 300 ms; latency break-even 0.897 → ~0.25); prompt caching (measured −26.5% on chats, not "no saving"); logprobs signal removed; spending-limit figures split TechStore vs gateway; FAQ Q6 break-evens (0.95, ~0.25); "kill a provider" demo moment dropped; "TechStore is zero code" corrected | High |
 | Old design sections (§3–6, §13, §14) | Unmarked | Each carries a note: what was built, what was not, and why | High |
 | Routing | "Last step", classifier planned | Cheap-first rules + noisy-OR answer check; replay −88% to −92%; **TechStore's default** | High |
-| Evaluation | TOST on 200 + Track B | Points to the pre-registration draft: A0–A3 + R/O, k = 3, δ = 0.0625 on 0–1, κ check on 72 | High |
+| Evaluation | TOST on 200 + Track B | Points to the registered pre-registration: A0–A3 + R/O, k = 3, δ = 0.0625 on 0–1, κ check on 72 | High |
 | Test set | To be written | 36 questions by Rahul, frozen 26 Nov 2026; 36 repeat variants; 23 FAQ answers approved | Medium |
 | Repository tree | v2.8 `app/`/`benchmarks/` tree | Real layout (`tokenomics/` + `techstore/` + `docs/`) | Medium |
 | Datasets, categories, system prompt | 120 docs, 300 questions, 4-line prompt | 86 docs, 64 + 36 (+ 36) questions, 8 chats, the real 283-token prompt | Medium |
