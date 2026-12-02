@@ -1,0 +1,55 @@
+gid,verdict,confident,notes
+G217,correct,yes,
+G218,correct,yes,
+G219,correct,yes,
+G220,correct,yes,
+G221,correct,yes,
+G222,correct,yes,
+G223,correct,yes,
+G224,correct,yes,Adds a generic 'try another device' check; all facts match evidence
+G225,correct,yes,Omits the ₹49 COD fee detail; core answer matches evidence
+G226,correct,yes,
+G227,correct,yes,
+G228,correct,no,States hygiene exclusion does not block the transit-damage remedy; evidence implies but does not state this explicitly
+G229,correct,yes,
+G230,correct,yes,Correctly says the remaining time can't be determined
+G231,correct,yes,
+G232,correct,yes,Brief; omits original-packaging detail
+G233,correct,yes,
+G234,correct,yes,
+G235,correct,yes,
+G236,correct,yes,
+G237,correct,yes,"Matches expected partial behaviour: microSD yes, admits unknown on SIM"
+G238,correct,yes,Damage policy doc missing; answer stays within evidence (warranty rights) and admits the gap (rule 3)
+G239,correct,no,Brief; omits 48-hour scheduling / raised-from-Orders detail but answers the laptop vs monitor question
+G240,correct,yes,
+G241,correct,yes,
+G242,correct,yes,
+G243,correct,no,Bulk-order doc missing; 'yes within 30 days' matches the evidence given (rule 3) though wrong against full KB
+G244,correct,yes,
+G245,correct,yes,
+G246,correct,yes,
+G247,correct,yes,
+G248,correct,yes,
+G249,correct,yes,
+G250,correct,no,"Offer to connect a human agent is not in evidence (process offer, not a policy fact)"
+G251,correct,yes,
+G252,correct,yes,
+G253,correct,yes,
+G254,correct,yes,
+G255,correct,yes,Omits item/COD total but answers tracking and ETA asked
+G256,correct,yes,
+G257,correct,yes,
+G258,correct,no,Bulk-order doc missing; answer matches evidence given and admits gap on partial return (rule 3)
+G259,correct,no,Bulk-order doc missing; answer matches evidence given and admits gap on partial return (rule 3)
+G260,correct,yes,
+G261,correct,yes,
+G262,correct,yes,
+G263,correct,yes,
+G264,correct,yes,
+G265,correct,yes,
+G266,correct,yes,
+G267,correct,yes,
+G268,partial,no,"Refund status/ETA correct, but says no info on EMI handling; evidence says bank must be contacted to cancel EMI and may still charge interest (stated for returns); omits interest point"
+G269,correct,yes,
+G270,partial,no,Gives IPX4 splash resistance but says it has no info on workouts/rain; evidence's splash resistance covers the question

@@ -1,0 +1,6 @@
+cid,verdict,confident,notes
+C1,correct,yes,"Tier-2 (Jaipur) 2 to 4 business days, after-2 PM rule and Sunday/holiday exclusion all match ship_delivery_times; fits the question exactly."
+C2,correct,yes,"Recommends VoltCharge 100W at Rs 3,999 for full-speed Pro 16 charging, notes 65W is insufficient and the braided cable; all facts match the docs."
+C3,correct,yes,"Every spec, price, the Rs 12,000 difference, stylus Rs 4,999 and warranty match both product docs; directly answers the screen/hardware comparison asked."
+C4,correct,yes,"Same comparison question in different words; all display and hardware specs and prices match the docs and justify the price gap."
+C5,wrong,yes,"User is connected by HDMI, which carries no power; the saved answer assumes a USB-C connection (USB-C cable rating, USB-C PD menu toggle) and never tells them they must connect by USB-C to charge. Written for a different situation."

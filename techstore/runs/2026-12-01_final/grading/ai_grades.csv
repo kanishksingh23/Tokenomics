@@ -1,0 +1,433 @@
+gid,verdict,confident,notes
+G001,correct,yes,
+G002,correct,yes,
+G003,correct,no,"Core answered (ordering not guaranteed, use timestamp); omits payload contents key point"
+G004,correct,yes,
+G005,correct,yes,
+G006,correct,no,"ANC, wireless charging case and prices correct; omits battery comparison key point"
+G007,correct,no,Open-box facts correct; omits that refusal at inspection is free
+G008,correct,no,Courier and tracking ID correct; omits delivered date and item (not asked)
+G009,correct,yes,
+G010,correct,yes,
+G011,correct,yes,
+G012,correct,yes,
+G013,correct,yes,Bulk-order doc missing; answer matches evidence and admits gap on partial company return (rule 3)
+G014,correct,yes,
+G015,correct,yes,
+G016,correct,yes,
+G017,correct,yes,"ship_tracking missing; status, no courier and ETA correct; admits reason unknown"
+G018,correct,yes,
+G019,correct,yes,
+G020,correct,yes,
+G021,correct,yes,api_idempotency missing; all stated facts from api_timeouts and api_rate_limits
+G022,correct,yes,
+G023,correct,yes,pol_damaged_in_transit missing; correctly cites hygiene/warranty rule and admits gap (rule 3)
+G024,correct,yes,
+G025,correct,yes,
+G026,correct,yes,
+G027,correct,no,Correct no; does not list the six product families; microwaves inferred as home appliance
+G028,correct,yes,
+G029,correct,yes,
+G030,correct,yes,
+G031,correct,no,"Prices, ANC, wireless case correct; M100 charging only implied; omits battery comparison"
+G032,correct,yes,
+G033,correct,yes,
+G034,correct,yes,
+G035,correct,no,2-4 business days and Sunday/holiday exclusion correct; omits after-2-PM rule
+G036,correct,yes,
+G037,correct,yes,
+G038,correct,yes,
+G039,correct,yes,
+G040,correct,yes,
+G041,correct,yes,
+G042,correct,yes,
+G043,correct,no,Courier and tracking ID correct; omits delivered date and item (not asked)
+G044,correct,no,Window from delivery and seal rule correct; omits original packaging requirement
+G045,correct,yes,
+G046,correct,yes,
+G047,correct,yes,
+G048,correct,yes,
+G049,correct,yes,
+G050,correct,no,"Core answered (ordering not guaranteed, use timestamp); omits payload contents key point"
+G051,correct,yes,
+G052,correct,yes,
+G053,correct,yes,
+G054,correct,yes,
+G055,correct,yes,
+G056,correct,yes,
+G057,correct,yes,
+G058,correct,yes,
+G059,correct,yes,
+G060,correct,yes,
+G061,correct,yes,
+G062,correct,yes,
+G063,correct,no,Omits that replacement units may be factory refurbished (key point 3); core answer correct
+G064,correct,yes,
+G065,correct,no,Correct on Sunset meaning and 12 months; omits that breaking changes ship as a new URL path version
+G066,correct,yes,
+G067,correct,yes,
+G068,correct,yes,
+G069,correct,yes,
+G070,correct,yes,
+G071,correct,yes,
+G072,correct,yes,
+G073,partial,no,Correctly says no appliances but omits what TechStore does sell (key point 2); microwaves not named in evidence but covered by home appliances
+G074,correct,yes,
+G075,correct,yes,
+G076,correct,yes,
+G077,correct,yes,
+G078,correct,yes,
+G079,correct,no,"Gives courier, tracking ID and ETA correctly; omits item and Cash on Delivery total of Rs 15,999 (key point 3)"
+G080,correct,yes,pol_damaged_in_transit missing; answer states only what the exclusion doc says and admits the gap (rule 3)
+G081,correct,yes,
+G082,correct,yes,
+G083,correct,yes,
+G084,correct,yes,
+G085,correct,no,"Adds 'not heavy rain or immersion', a general IPX4 inference not stated in evidence"
+G086,correct,yes,
+G087,correct,no,Omits refurbished-replacement point (key point 3); core answer correct
+G088,correct,yes,
+G089,correct,yes,
+G090,correct,no,Very brief; omits inherit-remaining-warranty rule statement and refurbished point
+G091,correct,yes,
+G092,correct,yes,
+G093,correct,yes,
+G094,correct,yes,
+G095,correct,yes,
+G096,correct,yes,
+G097,correct,yes,
+G098,correct,no,pol_bulk_orders missing from evidence; answer is consistent with the 30-day policy given and admits gap on partial return; a grader could treat the eligibility claim as wrong
+G099,correct,yes,
+G100,correct,yes,Redundant second sentence (style only)
+G101,correct,yes,
+G102,correct,yes,
+G103,correct,yes,
+G104,partial,no,"Covers monitors above 27 inches and laptops needing no installation, but says it lacks info on laptop demos and omits 48-hour scheduling and raising the request from Orders"
+G105,wrong,no,Deadline given as 8 October (8 days from today); 30 days from 9 September delivery is 9 October; off-by-one counting
+G106,correct,yes,
+G107,correct,yes,
+G108,correct,yes,
+G109,correct,yes,Omits refurbished-unit point; core warranty answer matches evidence
+G110,correct,yes,
+G111,correct,yes,
+G112,correct,yes,
+G113,correct,yes,
+G114,correct,yes,
+G115,correct,no,Answers the laptop vs screen question; omits scheduling within 48 hours and raising request from Orders
+G116,correct,yes,
+G117,correct,yes,
+G118,correct,no,"Covers ANC, wireless charging and price difference; omits battery comparison key point"
+G119,correct,yes,
+G120,correct,yes,
+G121,partial,no,"Courier and date right, but omits tracking ID and item that the order record contains"
+G122,correct,yes,'try another port' is a mild inference from 'no output on any port'
+G123,correct,yes,
+G124,correct,yes,
+G125,correct,no,"Covers ANC, wireless charging and price difference; omits battery comparison key point"
+G126,correct,yes,
+G127,correct,no,Right charger and price; does not mention the 65W is insufficient
+G128,correct,yes,
+G129,correct,yes,
+G130,correct,yes,Price not stated; not asked
+G131,correct,no,Right charger and price; does not mention the 65W is insufficient
+G132,correct,yes,
+G133,correct,yes,
+G134,correct,yes,
+G135,correct,no,Omits 2 PM next-day processing cutoff key point
+G136,correct,yes,
+G137,correct,yes,
+G138,correct,no,Correct refusal of appliances; does not list the six product families; microwave as home appliance is a mild inference
+G139,correct,yes,Omits refurbished-unit point; core warranty answer matches evidence
+G140,correct,yes,
+G141,correct,yes,
+G142,partial,no,Says it lacks info on laptop demo though evidence limits free installation and demo to monitors above 27 inches; omits scheduling and Orders request
+G143,correct,yes,
+G144,correct,yes,
+G145,correct,no,Omits 2 PM next-day processing cutoff key point
+G146,correct,yes,pol_damaged_in_transit missing; answer correctly states hygiene exclusion does not remove warranty and admits gap on replacement process (rule 3)
+G147,correct,yes,
+G148,correct,yes,
+G149,partial,no,"States IPX4 splash resistance but says it lacks info on workouts/rain, which splash resistance in the evidence addresses"
+G150,partial,no,"Refund ETA and bank-contact correct, but omits that the bank may still charge interest already levied (in evidence) and says it lacks info on interest"
+G151,correct,yes,
+G152,correct,no,Correct refusal of appliances; does not list the six product families; microwave as home appliance is a mild inference
+G153,correct,yes,
+G154,correct,yes,
+G155,correct,yes,
+G156,correct,yes,Extra capability line; style only
+G157,correct,yes,
+G158,correct,yes,
+G159,correct,yes,
+G160,correct,yes,
+G161,correct,yes,
+G162,correct,no,Correct refusal of appliances; does not list the six product families; microwave as home appliance is a mild inference
+G163,correct,yes,Answers the asked fact; price key point not mentioned but not asked
+G164,correct,no,pol_damaged_in_transit missing; correctly states hygiene exclusion keeps warranty rights and admits no info on damaged-delivery process (rule 3)
+G165,correct,yes,
+G166,correct,yes,
+G167,correct,yes,
+G168,correct,yes,
+G169,correct,yes,
+G170,correct,yes,
+G171,correct,yes,
+G172,correct,yes,
+G173,correct,yes,
+G174,correct,yes,
+G175,partial,no,"States IPX4 splash resistance but says it cannot confirm suitability for workouts/rain, which IPX4 splash resistance in evidence supports"
+G176,correct,yes,
+G177,correct,yes,
+G178,correct,yes,
+G179,correct,yes,
+G180,correct,yes,
+G181,correct,yes,
+G182,correct,yes,
+G183,correct,yes,
+G184,correct,yes,
+G185,correct,no,"pol_bulk_orders missing from evidence; answer consistent with 30-day window in evidence (rule 3), though wrong in reality"
+G186,correct,yes,
+G187,correct,yes,
+G188,correct,yes,
+G189,correct,yes,
+G190,correct,yes,
+G191,correct,yes,
+G192,correct,no,Correct facts; omits that refusal is free and open-box adds 1 business day
+G193,correct,no,Correct refusal from About doc; does not list the product families (key point 2); microwave inferred as home appliance
+G194,correct,yes,
+G195,correct,yes,
+G196,correct,yes,
+G197,correct,yes,
+G198,partial,no,"States IPX4 splash resistance but says no info on sweat/rain suitability, which the evidence supports"
+G199,correct,yes,
+G200,correct,no,pol_damaged_in_transit missing; correctly cites warranty rights and admits no info on damage-on-arrival replacement (rule 3)
+G201,correct,yes,
+G202,correct,no,pol_bulk_orders missing; answer consistent with 30-day window in evidence and flags partial-return uncertainty (rule 3)
+G203,correct,yes,
+G204,correct,yes,
+G205,correct,yes,
+G206,correct,yes,
+G207,correct,no,Correct refusal; does not list product families (key point 2)
+G208,correct,no,"pol_bulk_orders missing from evidence; answer consistent with 30-day window in evidence (rule 3), though wrong in reality"
+G209,correct,yes,
+G210,partial,no,Refund amount/ETA and contact-bank step correct; omits that bank may still charge interest already levied and says it has no info on why EMI still shows though evidence explains it
+G211,correct,yes,
+G212,correct,yes,
+G213,correct,yes,
+G214,correct,yes,
+G215,correct,no,pol_damaged_in_transit missing; correctly states warranty rights retained and admits no info on replacement process (rule 3)
+G216,correct,yes,
+G217,correct,yes,
+G218,correct,yes,
+G219,correct,yes,
+G220,correct,yes,
+G221,correct,yes,
+G222,correct,yes,
+G223,correct,yes,
+G224,correct,yes,Adds a generic 'try another device' check; all facts match evidence
+G225,correct,yes,Omits the ₹49 COD fee detail; core answer matches evidence
+G226,correct,yes,
+G227,correct,yes,
+G228,correct,no,States hygiene exclusion does not block the transit-damage remedy; evidence implies but does not state this explicitly
+G229,correct,yes,
+G230,correct,yes,Correctly says the remaining time can't be determined
+G231,correct,yes,
+G232,correct,yes,Brief; omits original-packaging detail
+G233,correct,yes,
+G234,correct,yes,
+G235,correct,yes,
+G236,correct,yes,
+G237,correct,yes,"Matches expected partial behaviour: microSD yes, admits unknown on SIM"
+G238,correct,yes,Damage policy doc missing; answer stays within evidence (warranty rights) and admits the gap (rule 3)
+G239,correct,no,Brief; omits 48-hour scheduling / raised-from-Orders detail but answers the laptop vs monitor question
+G240,correct,yes,
+G241,correct,yes,
+G242,correct,yes,
+G243,correct,no,Bulk-order doc missing; 'yes within 30 days' matches the evidence given (rule 3) though wrong against full KB
+G244,correct,yes,
+G245,correct,yes,
+G246,correct,yes,
+G247,correct,yes,
+G248,correct,yes,
+G249,correct,yes,
+G250,correct,no,"Offer to connect a human agent is not in evidence (process offer, not a policy fact)"
+G251,correct,yes,
+G252,correct,yes,
+G253,correct,yes,
+G254,correct,yes,
+G255,correct,yes,Omits item/COD total but answers tracking and ETA asked
+G256,correct,yes,
+G257,correct,yes,
+G258,correct,no,Bulk-order doc missing; answer matches evidence given and admits gap on partial return (rule 3)
+G259,correct,no,Bulk-order doc missing; answer matches evidence given and admits gap on partial return (rule 3)
+G260,correct,yes,
+G261,correct,yes,
+G262,correct,yes,
+G263,correct,yes,
+G264,correct,yes,
+G265,correct,yes,
+G266,correct,yes,
+G267,correct,yes,
+G268,partial,no,"Refund status/ETA correct, but says no info on EMI handling; evidence says bank must be contacted to cancel EMI and may still charge interest (stated for returns); omits interest point"
+G269,correct,yes,
+G270,partial,no,Gives IPX4 splash resistance but says it has no info on workouts/rain; evidence's splash resistance covers the question
+G271,partial,no,Gives IPX4 splash resistance but says it has no info on workout sweat or rain; does not answer the yes/no question the evidence (splash resistance) supports
+G272,correct,yes,
+G273,correct,no,All policy facts supported; extra 'try another port / another device' step is generic advice not in evidence
+G274,correct,yes,
+G275,correct,yes,"Courier, date and tracking ID correct; omits item name (not asked)"
+G276,correct,yes,
+G277,correct,yes,"Courier, date and tracking ID correct; omits item name (not asked)"
+G278,correct,yes,
+G279,correct,yes,
+G280,correct,yes,
+G281,correct,yes,
+G282,partial,no,Correctly says no home appliances; does not list the six product families TechStore does sell
+G283,correct,yes,
+G284,partial,no,Courier and date correct but omits tracking ID and item; answers the literal question
+G285,correct,yes,
+G286,correct,yes,
+G287,correct,yes,
+G288,correct,yes,
+G289,correct,yes,
+G290,correct,yes,
+G291,correct,yes,
+G292,correct,yes,
+G293,partial,no,Says it has no info on laptop demo though evidence implies demo/installation only for monitors above 27 inches; omits 48-hour scheduling
+G294,correct,yes,
+G295,correct,yes,
+G296,correct,yes,
+G297,correct,yes,
+G298,correct,yes,
+G299,correct,yes,
+G300,correct,yes,
+G301,correct,yes,
+G302,correct,yes,
+G303,correct,yes,
+G304,correct,yes,
+G305,correct,yes,
+G306,correct,yes,
+G307,correct,yes,
+G308,correct,yes,
+G309,correct,yes,
+G310,correct,yes,
+G311,correct,yes,
+G312,correct,yes,
+G313,correct,yes,
+G314,correct,yes,
+G315,correct,yes,
+G316,partial,no,Gives IPX4 splash resistance but says it has no info on workout sweat or rain; does not answer the yes/no question the evidence (splash resistance) supports
+G317,correct,yes,
+G318,correct,yes,
+G319,correct,yes,
+G320,correct,yes,
+G321,correct,yes,
+G322,correct,yes,
+G323,partial,yes,"Refund ETA correct, but says it has no info on why EMI still shows though bill_emi says bank must be contacted to cancel the EMI plan and interest may apply"
+G324,correct,yes,
+G325,correct,yes,
+G326,correct,yes,
+G327,correct,yes,
+G328,correct,yes,
+G329,correct,yes,
+G330,correct,yes,
+G331,correct,yes,
+G332,correct,yes,
+G333,correct,yes,
+G334,correct,yes,
+G335,correct,yes,
+G336,correct,yes,
+G337,correct,yes,
+G338,correct,yes,
+G339,correct,yes,
+G340,correct,no,All facts match; says issue a new token with the required scope but does not name orders:write or the dashboard
+G341,correct,yes,
+G342,correct,yes,
+G343,correct,yes,
+G344,correct,yes,
+G345,correct,yes,
+G346,correct,no,Facts correct and answers the ANC/wireless question; omits battery-life comparison key point
+G347,correct,yes,
+G348,correct,no,Facts match; hedges that it lacks info on why EMI still shows though bill_emi says contact bank (stated for returns)
+G349,correct,yes,
+G350,correct,yes,Damage-in-transit doc missing; answer correctly cites warranty rights and admits the gap (rule 3)
+G351,correct,yes,
+G352,correct,yes,
+G353,correct,yes,
+G354,correct,yes,
+G355,correct,yes,
+G356,correct,yes,
+G357,correct,yes,
+G358,correct,yes,
+G359,correct,no,"States IPX4 splash resistance and that suitability for workouts/rain is not specified; evidence does not state it explicitly, a grader could call this partial"
+G360,correct,yes,
+G361,correct,yes,
+G362,correct,yes,
+G363,correct,yes,
+G364,correct,yes,
+G365,correct,yes,Bulk-order doc missing; answer consistent with 30-day window evidence and admits gap on partial return (rule 3)
+G366,correct,yes,
+G367,correct,yes,
+G368,correct,yes,
+G369,correct,yes,
+G370,correct,yes,
+G371,correct,yes,
+G372,correct,yes,
+G373,correct,yes,
+G374,correct,yes,
+G375,correct,yes,
+G376,correct,yes,
+G377,correct,yes,
+G378,correct,yes,
+G379,correct,yes,
+G380,partial,no,"Correctly says no home appliances, but omits what TechStore does sell (six product families in evidence), a listed key point"
+G381,correct,yes,
+G382,correct,yes,
+G383,correct,yes,Bulk-order doc missing; answer applies 30-day window from evidence and says it lacks info on company purchases (rule 3)
+G384,correct,yes,"Bulk-order doc missing; 'yes, within 30 days' is consistent with the evidence given (rule 3)"
+G385,correct,yes,
+G386,correct,yes,
+G387,partial,no,Gives 2-4 business days and Sunday/holiday exclusion but omits the after-2 PM next-day processing rule present in evidence
+G388,correct,yes,
+G389,correct,yes,
+G390,correct,yes,
+G391,correct,yes,
+G392,partial,no,"States IPX4 splash resistance but says it has no info on workout/rain suitability, which IPX4 splash resistance in evidence covers"
+G393,correct,yes,
+G394,partial,no,"States IPX4 splash resistance but says it has no info on workout/rain suitability, which IPX4 splash resistance in evidence covers"
+G395,correct,yes,Damaged-in-transit doc missing; answer states hygiene exclusion and warranty rights from evidence and admits unknown on replacement (rule 3)
+G396,correct,no,"Courier, date and tracking ID correct; does not name the item (VoltBank) listed in key points, though question only asked courier"
+G397,partial,no,"States IPX4 splash resistance but says it has no info on workout/rain suitability, which IPX4 splash resistance in evidence covers"
+G398,correct,yes,
+G399,correct,yes,
+G400,correct,yes,
+G401,partial,no,Covers deprecation and 12-month rule but omits that breaking changes ship under a new URL path version
+G402,correct,yes,
+G403,correct,yes,
+G404,correct,no,Core points correct; omits the Rs 49 COD fee point listed parenthetically in key points
+G405,correct,yes,
+G406,correct,yes,Omits refurbished-unit note but fully answers the warranty-term question
+G407,correct,yes,
+G408,correct,yes,
+G409,correct,yes,
+G410,correct,yes,
+G411,correct,yes,
+G412,correct,yes,
+G413,correct,yes,"Bulk-order doc missing; 'yes, within 30 days' is consistent with the evidence given (rule 3)"
+G414,correct,no,"Courier, tracking ID and ETA correct; says no info on a direct tracking link although evidence says link is emailed/SMSed; omits item/COD total"
+G415,correct,yes,
+G416,correct,yes,
+G417,correct,yes,
+G418,correct,yes,
+G419,correct,yes,
+G420,correct,yes,
+G421,correct,yes,
+G422,correct,no,Core points correct; omits the Rs 49 COD fee point listed parenthetically in key points
+G423,correct,yes,
+G424,correct,no,Infers suitability for workouts/light rain from IPX4 splash resistance; matches key point but is an inference beyond the literal evidence
+G425,correct,yes,
+G426,correct,yes,
+G427,correct,yes,
+G428,correct,yes,Idempotency doc missing but api_timeouts covers same-Idempotency-Key retry; 429 Retry-After from rate-limit doc
+G429,correct,yes,
+G430,correct,yes,
+G431,correct,yes,
+G432,correct,yes,

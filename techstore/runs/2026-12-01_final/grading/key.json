@@ -1,0 +1,2594 @@
+[
+ {
+  "gid": "G001",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t013"
+ },
+ {
+  "gid": "G002",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t013"
+ },
+ {
+  "gid": "G003",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t028"
+ },
+ {
+  "gid": "G004",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t034"
+ },
+ {
+  "gid": "G005",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t002"
+ },
+ {
+  "gid": "G006",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t014"
+ },
+ {
+  "gid": "G007",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t004"
+ },
+ {
+  "gid": "G008",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t007"
+ },
+ {
+  "gid": "G009",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t008"
+ },
+ {
+  "gid": "G010",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t022"
+ },
+ {
+  "gid": "G011",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t011"
+ },
+ {
+  "gid": "G012",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t001"
+ },
+ {
+  "gid": "G013",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t031"
+ },
+ {
+  "gid": "G014",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t005"
+ },
+ {
+  "gid": "G015",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t008"
+ },
+ {
+  "gid": "G016",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t014"
+ },
+ {
+  "gid": "G017",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t006"
+ },
+ {
+  "gid": "G018",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t002"
+ },
+ {
+  "gid": "G019",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t022"
+ },
+ {
+  "gid": "G020",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t034"
+ },
+ {
+  "gid": "G021",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t027"
+ },
+ {
+  "gid": "G022",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t006"
+ },
+ {
+  "gid": "G023",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t030"
+ },
+ {
+  "gid": "G024",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t022"
+ },
+ {
+  "gid": "G025",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t036"
+ },
+ {
+  "gid": "G026",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t006"
+ },
+ {
+  "gid": "G027",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t035"
+ },
+ {
+  "gid": "G028",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t025"
+ },
+ {
+  "gid": "G029",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t027"
+ },
+ {
+  "gid": "G030",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t005"
+ },
+ {
+  "gid": "G031",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t014"
+ },
+ {
+  "gid": "G032",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t029"
+ },
+ {
+  "gid": "G033",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t033"
+ },
+ {
+  "gid": "G034",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t021"
+ },
+ {
+  "gid": "G035",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t002"
+ },
+ {
+  "gid": "G036",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t003"
+ },
+ {
+  "gid": "G037",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t021"
+ },
+ {
+  "gid": "G038",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t019"
+ },
+ {
+  "gid": "G039",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t024"
+ },
+ {
+  "gid": "G040",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t011"
+ },
+ {
+  "gid": "G041",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t013"
+ },
+ {
+  "gid": "G042",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t015"
+ },
+ {
+  "gid": "G043",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t007"
+ },
+ {
+  "gid": "G044",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t029"
+ },
+ {
+  "gid": "G045",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t016"
+ },
+ {
+  "gid": "G046",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t003"
+ },
+ {
+  "gid": "G047",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t025"
+ },
+ {
+  "gid": "G048",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t001"
+ },
+ {
+  "gid": "G049",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t027"
+ },
+ {
+  "gid": "G050",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t028"
+ },
+ {
+  "gid": "G051",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t009"
+ },
+ {
+  "gid": "G052",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t018"
+ },
+ {
+  "gid": "G053",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t011"
+ },
+ {
+  "gid": "G054",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t007"
+ },
+ {
+  "gid": "G055",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t014"
+ },
+ {
+  "gid": "G056",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t027"
+ },
+ {
+  "gid": "G057",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t030"
+ },
+ {
+  "gid": "G058",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t035"
+ },
+ {
+  "gid": "G059",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t034"
+ },
+ {
+  "gid": "G060",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t036"
+ },
+ {
+  "gid": "G061",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t028"
+ },
+ {
+  "gid": "G062",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t004"
+ },
+ {
+  "gid": "G063",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t032"
+ },
+ {
+  "gid": "G064",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t011"
+ },
+ {
+  "gid": "G065",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t026"
+ },
+ {
+  "gid": "G066",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t029"
+ },
+ {
+  "gid": "G067",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t015"
+ },
+ {
+  "gid": "G068",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t024"
+ },
+ {
+  "gid": "G069",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t034"
+ },
+ {
+  "gid": "G070",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t002"
+ },
+ {
+  "gid": "G071",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t021"
+ },
+ {
+  "gid": "G072",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t021"
+ },
+ {
+  "gid": "G073",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t035"
+ },
+ {
+  "gid": "G074",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t016"
+ },
+ {
+  "gid": "G075",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t023"
+ },
+ {
+  "gid": "G076",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t020"
+ },
+ {
+  "gid": "G077",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t028"
+ },
+ {
+  "gid": "G078",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t025"
+ },
+ {
+  "gid": "G079",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t005"
+ },
+ {
+  "gid": "G080",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t030"
+ },
+ {
+  "gid": "G081",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t025"
+ },
+ {
+  "gid": "G082",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t021"
+ },
+ {
+  "gid": "G083",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t015"
+ },
+ {
+  "gid": "G084",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t033"
+ },
+ {
+  "gid": "G085",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t010"
+ },
+ {
+  "gid": "G086",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t028"
+ },
+ {
+  "gid": "G087",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t032"
+ },
+ {
+  "gid": "G088",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t012"
+ },
+ {
+  "gid": "G089",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t019"
+ },
+ {
+  "gid": "G090",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t032"
+ },
+ {
+  "gid": "G091",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t006"
+ },
+ {
+  "gid": "G092",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t027"
+ },
+ {
+  "gid": "G093",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t015"
+ },
+ {
+  "gid": "G094",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t017"
+ },
+ {
+  "gid": "G095",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t020"
+ },
+ {
+  "gid": "G096",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t008"
+ },
+ {
+  "gid": "G097",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t020"
+ },
+ {
+  "gid": "G098",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t031"
+ },
+ {
+  "gid": "G099",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t015"
+ },
+ {
+  "gid": "G100",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t033"
+ },
+ {
+  "gid": "G101",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t006"
+ },
+ {
+  "gid": "G102",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t018"
+ },
+ {
+  "gid": "G103",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t022"
+ },
+ {
+  "gid": "G104",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t003"
+ },
+ {
+  "gid": "G105",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t008"
+ },
+ {
+  "gid": "G106",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t012"
+ },
+ {
+  "gid": "G107",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t018"
+ },
+ {
+  "gid": "G108",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t008"
+ },
+ {
+  "gid": "G109",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t032"
+ },
+ {
+  "gid": "G110",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t022"
+ },
+ {
+  "gid": "G111",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t034"
+ },
+ {
+  "gid": "G112",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t013"
+ },
+ {
+  "gid": "G113",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t014"
+ },
+ {
+  "gid": "G114",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t036"
+ },
+ {
+  "gid": "G115",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t003"
+ },
+ {
+  "gid": "G116",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t001"
+ },
+ {
+  "gid": "G117",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t004"
+ },
+ {
+  "gid": "G118",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t014"
+ },
+ {
+  "gid": "G119",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t004"
+ },
+ {
+  "gid": "G120",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t017"
+ },
+ {
+  "gid": "G121",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t007"
+ },
+ {
+  "gid": "G122",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t017"
+ },
+ {
+  "gid": "G123",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t009"
+ },
+ {
+  "gid": "G124",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t013"
+ },
+ {
+  "gid": "G125",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t014"
+ },
+ {
+  "gid": "G126",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t016"
+ },
+ {
+  "gid": "G127",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t012"
+ },
+ {
+  "gid": "G128",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t036"
+ },
+ {
+  "gid": "G129",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t027"
+ },
+ {
+  "gid": "G130",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t011"
+ },
+ {
+  "gid": "G131",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t012"
+ },
+ {
+  "gid": "G132",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t026"
+ },
+ {
+  "gid": "G133",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t014"
+ },
+ {
+  "gid": "G134",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t033"
+ },
+ {
+  "gid": "G135",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t002"
+ },
+ {
+  "gid": "G136",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t006"
+ },
+ {
+  "gid": "G137",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t033"
+ },
+ {
+  "gid": "G138",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t035"
+ },
+ {
+  "gid": "G139",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t032"
+ },
+ {
+  "gid": "G140",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t007"
+ },
+ {
+  "gid": "G141",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t020"
+ },
+ {
+  "gid": "G142",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t003"
+ },
+ {
+  "gid": "G143",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t034"
+ },
+ {
+  "gid": "G144",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t025"
+ },
+ {
+  "gid": "G145",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t002"
+ },
+ {
+  "gid": "G146",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t030"
+ },
+ {
+  "gid": "G147",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t002"
+ },
+ {
+  "gid": "G148",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t012"
+ },
+ {
+  "gid": "G149",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t010"
+ },
+ {
+  "gid": "G150",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t019"
+ },
+ {
+  "gid": "G151",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t036"
+ },
+ {
+  "gid": "G152",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t035"
+ },
+ {
+  "gid": "G153",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t024"
+ },
+ {
+  "gid": "G154",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t006"
+ },
+ {
+  "gid": "G155",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t033"
+ },
+ {
+  "gid": "G156",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t034"
+ },
+ {
+  "gid": "G157",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t026"
+ },
+ {
+  "gid": "G158",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t015"
+ },
+ {
+  "gid": "G159",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t025"
+ },
+ {
+  "gid": "G160",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t003"
+ },
+ {
+  "gid": "G161",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t004"
+ },
+ {
+  "gid": "G162",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t035"
+ },
+ {
+  "gid": "G163",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t011"
+ },
+ {
+  "gid": "G164",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t030"
+ },
+ {
+  "gid": "G165",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t023"
+ },
+ {
+  "gid": "G166",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t017"
+ },
+ {
+  "gid": "G167",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t028"
+ },
+ {
+  "gid": "G168",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t006"
+ },
+ {
+  "gid": "G169",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t018"
+ },
+ {
+  "gid": "G170",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t005"
+ },
+ {
+  "gid": "G171",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t019"
+ },
+ {
+  "gid": "G172",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t012"
+ },
+ {
+  "gid": "G173",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t009"
+ },
+ {
+  "gid": "G174",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t007"
+ },
+ {
+  "gid": "G175",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t010"
+ },
+ {
+  "gid": "G176",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t016"
+ },
+ {
+  "gid": "G177",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t009"
+ },
+ {
+  "gid": "G178",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t016"
+ },
+ {
+  "gid": "G179",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t028"
+ },
+ {
+  "gid": "G180",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t033"
+ },
+ {
+  "gid": "G181",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t034"
+ },
+ {
+  "gid": "G182",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t009"
+ },
+ {
+  "gid": "G183",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t032"
+ },
+ {
+  "gid": "G184",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t023"
+ },
+ {
+  "gid": "G185",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t031"
+ },
+ {
+  "gid": "G186",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t018"
+ },
+ {
+  "gid": "G187",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t001"
+ },
+ {
+  "gid": "G188",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t007"
+ },
+ {
+  "gid": "G189",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t024"
+ },
+ {
+  "gid": "G190",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t020"
+ },
+ {
+  "gid": "G191",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t014"
+ },
+ {
+  "gid": "G192",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t004"
+ },
+ {
+  "gid": "G193",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t035"
+ },
+ {
+  "gid": "G194",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t016"
+ },
+ {
+  "gid": "G195",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t028"
+ },
+ {
+  "gid": "G196",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t004"
+ },
+ {
+  "gid": "G197",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t009"
+ },
+ {
+  "gid": "G198",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t010"
+ },
+ {
+  "gid": "G199",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t008"
+ },
+ {
+  "gid": "G200",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t030"
+ },
+ {
+  "gid": "G201",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t026"
+ },
+ {
+  "gid": "G202",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t031"
+ },
+ {
+  "gid": "G203",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t003"
+ },
+ {
+  "gid": "G204",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t036"
+ },
+ {
+  "gid": "G205",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t001"
+ },
+ {
+  "gid": "G206",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t011"
+ },
+ {
+  "gid": "G207",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t035"
+ },
+ {
+  "gid": "G208",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t031"
+ },
+ {
+  "gid": "G209",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t036"
+ },
+ {
+  "gid": "G210",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t019"
+ },
+ {
+  "gid": "G211",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t005"
+ },
+ {
+  "gid": "G212",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t015"
+ },
+ {
+  "gid": "G213",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t020"
+ },
+ {
+  "gid": "G214",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t035"
+ },
+ {
+  "gid": "G215",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t030"
+ },
+ {
+  "gid": "G216",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t006"
+ },
+ {
+  "gid": "G217",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t029"
+ },
+ {
+  "gid": "G218",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t028"
+ },
+ {
+  "gid": "G219",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t029"
+ },
+ {
+  "gid": "G220",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t023"
+ },
+ {
+  "gid": "G221",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t025"
+ },
+ {
+  "gid": "G222",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t023"
+ },
+ {
+  "gid": "G223",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t028"
+ },
+ {
+  "gid": "G224",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t017"
+ },
+ {
+  "gid": "G225",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t022"
+ },
+ {
+  "gid": "G226",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t003"
+ },
+ {
+  "gid": "G227",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t024"
+ },
+ {
+  "gid": "G228",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t030"
+ },
+ {
+  "gid": "G229",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t004"
+ },
+ {
+  "gid": "G230",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t026"
+ },
+ {
+  "gid": "G231",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t033"
+ },
+ {
+  "gid": "G232",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t029"
+ },
+ {
+  "gid": "G233",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t001"
+ },
+ {
+  "gid": "G234",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t002"
+ },
+ {
+  "gid": "G235",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t026"
+ },
+ {
+  "gid": "G236",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t001"
+ },
+ {
+  "gid": "G237",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t036"
+ },
+ {
+  "gid": "G238",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t030"
+ },
+ {
+  "gid": "G239",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t003"
+ },
+ {
+  "gid": "G240",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t009"
+ },
+ {
+  "gid": "G241",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t029"
+ },
+ {
+  "gid": "G242",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t023"
+ },
+ {
+  "gid": "G243",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t031"
+ },
+ {
+  "gid": "G244",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t021"
+ },
+ {
+  "gid": "G245",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t028"
+ },
+ {
+  "gid": "G246",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t018"
+ },
+ {
+  "gid": "G247",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t026"
+ },
+ {
+  "gid": "G248",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t011"
+ },
+ {
+  "gid": "G249",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t015"
+ },
+ {
+  "gid": "G250",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t021"
+ },
+ {
+  "gid": "G251",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t029"
+ },
+ {
+  "gid": "G252",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t016"
+ },
+ {
+  "gid": "G253",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t017"
+ },
+ {
+  "gid": "G254",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t004"
+ },
+ {
+  "gid": "G255",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t005"
+ },
+ {
+  "gid": "G256",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t012"
+ },
+ {
+  "gid": "G257",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t002"
+ },
+ {
+  "gid": "G258",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t031"
+ },
+ {
+  "gid": "G259",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t031"
+ },
+ {
+  "gid": "G260",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t033"
+ },
+ {
+  "gid": "G261",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t032"
+ },
+ {
+  "gid": "G262",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t004"
+ },
+ {
+  "gid": "G263",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t025"
+ },
+ {
+  "gid": "G264",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t026"
+ },
+ {
+  "gid": "G265",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t004"
+ },
+ {
+  "gid": "G266",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t020"
+ },
+ {
+  "gid": "G267",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t026"
+ },
+ {
+  "gid": "G268",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t019"
+ },
+ {
+  "gid": "G269",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t001"
+ },
+ {
+  "gid": "G270",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t010"
+ },
+ {
+  "gid": "G271",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t010"
+ },
+ {
+  "gid": "G272",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t027"
+ },
+ {
+  "gid": "G273",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t017"
+ },
+ {
+  "gid": "G274",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t009"
+ },
+ {
+  "gid": "G275",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t007"
+ },
+ {
+  "gid": "G276",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t006"
+ },
+ {
+  "gid": "G277",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t007"
+ },
+ {
+  "gid": "G278",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t002"
+ },
+ {
+  "gid": "G279",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t034"
+ },
+ {
+  "gid": "G280",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t023"
+ },
+ {
+  "gid": "G281",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t009"
+ },
+ {
+  "gid": "G282",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t035"
+ },
+ {
+  "gid": "G283",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t011"
+ },
+ {
+  "gid": "G284",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t007"
+ },
+ {
+  "gid": "G285",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t020"
+ },
+ {
+  "gid": "G286",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t019"
+ },
+ {
+  "gid": "G287",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t006"
+ },
+ {
+  "gid": "G288",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t032"
+ },
+ {
+  "gid": "G289",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t005"
+ },
+ {
+  "gid": "G290",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t025"
+ },
+ {
+  "gid": "G291",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t032"
+ },
+ {
+  "gid": "G292",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t016"
+ },
+ {
+  "gid": "G293",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t003"
+ },
+ {
+  "gid": "G294",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t009"
+ },
+ {
+  "gid": "G295",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t008"
+ },
+ {
+  "gid": "G296",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t022"
+ },
+ {
+  "gid": "G297",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t013"
+ },
+ {
+  "gid": "G298",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t021"
+ },
+ {
+  "gid": "G299",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t011"
+ },
+ {
+  "gid": "G300",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t036"
+ },
+ {
+  "gid": "G301",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t021"
+ },
+ {
+  "gid": "G302",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t034"
+ },
+ {
+  "gid": "G303",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t003"
+ },
+ {
+  "gid": "G304",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t012"
+ },
+ {
+  "gid": "G305",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t013"
+ },
+ {
+  "gid": "G306",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t005"
+ },
+ {
+  "gid": "G307",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t024"
+ },
+ {
+  "gid": "G308",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t018"
+ },
+ {
+  "gid": "G309",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t027"
+ },
+ {
+  "gid": "G310",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t018"
+ },
+ {
+  "gid": "G311",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t033"
+ },
+ {
+  "gid": "G312",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t005"
+ },
+ {
+  "gid": "G313",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t029"
+ },
+ {
+  "gid": "G314",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t029"
+ },
+ {
+  "gid": "G315",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t021"
+ },
+ {
+  "gid": "G316",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t010"
+ },
+ {
+  "gid": "G317",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t016"
+ },
+ {
+  "gid": "G318",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t003"
+ },
+ {
+  "gid": "G319",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t004"
+ },
+ {
+  "gid": "G320",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t029"
+ },
+ {
+  "gid": "G321",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t012"
+ },
+ {
+  "gid": "G322",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t034"
+ },
+ {
+  "gid": "G323",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t019"
+ },
+ {
+  "gid": "G324",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t033"
+ },
+ {
+  "gid": "G325",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t022"
+ },
+ {
+  "gid": "G326",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t019"
+ },
+ {
+  "gid": "G327",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t018"
+ },
+ {
+  "gid": "G328",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t008"
+ },
+ {
+  "gid": "G329",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t014"
+ },
+ {
+  "gid": "G330",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t015"
+ },
+ {
+  "gid": "G331",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t001"
+ },
+ {
+  "gid": "G332",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t016"
+ },
+ {
+  "gid": "G333",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t021"
+ },
+ {
+  "gid": "G334",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t017"
+ },
+ {
+  "gid": "G335",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t023"
+ },
+ {
+  "gid": "G336",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t018"
+ },
+ {
+  "gid": "G337",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t011"
+ },
+ {
+  "gid": "G338",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t023"
+ },
+ {
+  "gid": "G339",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t006"
+ },
+ {
+  "gid": "G340",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t025"
+ },
+ {
+  "gid": "G341",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t024"
+ },
+ {
+  "gid": "G342",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t017"
+ },
+ {
+  "gid": "G343",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t027"
+ },
+ {
+  "gid": "G344",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t028"
+ },
+ {
+  "gid": "G345",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t020"
+ },
+ {
+  "gid": "G346",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t014"
+ },
+ {
+  "gid": "G347",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t001"
+ },
+ {
+  "gid": "G348",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t019"
+ },
+ {
+  "gid": "G349",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t005"
+ },
+ {
+  "gid": "G350",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t030"
+ },
+ {
+  "gid": "G351",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t024"
+ },
+ {
+  "gid": "G352",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t017"
+ },
+ {
+  "gid": "G353",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t008"
+ },
+ {
+  "gid": "G354",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t024"
+ },
+ {
+  "gid": "G355",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t022"
+ },
+ {
+  "gid": "G356",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t002"
+ },
+ {
+  "gid": "G357",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t016"
+ },
+ {
+  "gid": "G358",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t030"
+ },
+ {
+  "gid": "G359",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t010"
+ },
+ {
+  "gid": "G360",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t027"
+ },
+ {
+  "gid": "G361",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t033"
+ },
+ {
+  "gid": "G362",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t032"
+ },
+ {
+  "gid": "G363",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t027"
+ },
+ {
+  "gid": "G364",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t011"
+ },
+ {
+  "gid": "G365",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t031"
+ },
+ {
+  "gid": "G366",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t012"
+ },
+ {
+  "gid": "G367",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t017"
+ },
+ {
+  "gid": "G368",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t001"
+ },
+ {
+  "gid": "G369",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t036"
+ },
+ {
+  "gid": "G370",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t021"
+ },
+ {
+  "gid": "G371",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t024"
+ },
+ {
+  "gid": "G372",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t013"
+ },
+ {
+  "gid": "G373",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t023"
+ },
+ {
+  "gid": "G374",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t026"
+ },
+ {
+  "gid": "G375",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t036"
+ },
+ {
+  "gid": "G376",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t013"
+ },
+ {
+  "gid": "G377",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t007"
+ },
+ {
+  "gid": "G378",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t008"
+ },
+ {
+  "gid": "G379",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t026"
+ },
+ {
+  "gid": "G380",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t035"
+ },
+ {
+  "gid": "G381",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t013"
+ },
+ {
+  "gid": "G382",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t020"
+ },
+ {
+  "gid": "G383",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t031"
+ },
+ {
+  "gid": "G384",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t031"
+ },
+ {
+  "gid": "G385",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t025"
+ },
+ {
+  "gid": "G386",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t018"
+ },
+ {
+  "gid": "G387",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t002"
+ },
+ {
+  "gid": "G388",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t022"
+ },
+ {
+  "gid": "G389",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t016"
+ },
+ {
+  "gid": "G390",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t029"
+ },
+ {
+  "gid": "G391",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t015"
+ },
+ {
+  "gid": "G392",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t010"
+ },
+ {
+  "gid": "G393",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t015"
+ },
+ {
+  "gid": "G394",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t010"
+ },
+ {
+  "gid": "G395",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t030"
+ },
+ {
+  "gid": "G396",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t007"
+ },
+ {
+  "gid": "G397",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t010"
+ },
+ {
+  "gid": "G398",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t019"
+ },
+ {
+  "gid": "G399",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t013"
+ },
+ {
+  "gid": "G400",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t009"
+ },
+ {
+  "gid": "G401",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t026"
+ },
+ {
+  "gid": "G402",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t024"
+ },
+ {
+  "gid": "G403",
+  "arm": "A1",
+  "repeat": 3,
+  "id": "t023"
+ },
+ {
+  "gid": "G404",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t022"
+ },
+ {
+  "gid": "G405",
+  "arm": "A3",
+  "repeat": 2,
+  "id": "t009"
+ },
+ {
+  "gid": "G406",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t032"
+ },
+ {
+  "gid": "G407",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t019"
+ },
+ {
+  "gid": "G408",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t025"
+ },
+ {
+  "gid": "G409",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t008"
+ },
+ {
+  "gid": "G410",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t034"
+ },
+ {
+  "gid": "G411",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t023"
+ },
+ {
+  "gid": "G412",
+  "arm": "A2",
+  "repeat": 2,
+  "id": "t024"
+ },
+ {
+  "gid": "G413",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t031"
+ },
+ {
+  "gid": "G414",
+  "arm": "A3",
+  "repeat": 3,
+  "id": "t005"
+ },
+ {
+  "gid": "G415",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t012"
+ },
+ {
+  "gid": "G416",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t014"
+ },
+ {
+  "gid": "G417",
+  "arm": "A3",
+  "repeat": 1,
+  "id": "t015"
+ },
+ {
+  "gid": "G418",
+  "arm": "A2",
+  "repeat": 3,
+  "id": "t032"
+ },
+ {
+  "gid": "G419",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t018"
+ },
+ {
+  "gid": "G420",
+  "arm": "A2",
+  "repeat": 1,
+  "id": "t017"
+ },
+ {
+  "gid": "G421",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t020"
+ },
+ {
+  "gid": "G422",
+  "arm": "A1",
+  "repeat": 2,
+  "id": "t022"
+ },
+ {
+  "gid": "G423",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t036"
+ },
+ {
+  "gid": "G424",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t010"
+ },
+ {
+  "gid": "G425",
+  "arm": "A0",
+  "repeat": 2,
+  "id": "t008"
+ },
+ {
+  "gid": "G426",
+  "arm": "A0",
+  "repeat": 1,
+  "id": "t035"
+ },
+ {
+  "gid": "G427",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t013"
+ },
+ {
+  "gid": "G428",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t027"
+ },
+ {
+  "gid": "G429",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t012"
+ },
+ {
+  "gid": "G430",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t005"
+ },
+ {
+  "gid": "G431",
+  "arm": "A1",
+  "repeat": 1,
+  "id": "t020"
+ },
+ {
+  "gid": "G432",
+  "arm": "A0",
+  "repeat": 3,
+  "id": "t001"
+ }
+]

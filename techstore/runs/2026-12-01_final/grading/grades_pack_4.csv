@@ -1,0 +1,55 @@
+gid,verdict,confident,notes
+G163,correct,yes,Answers the asked fact; price key point not mentioned but not asked
+G164,correct,no,pol_damaged_in_transit missing; correctly states hygiene exclusion keeps warranty rights and admits no info on damaged-delivery process (rule 3)
+G165,correct,yes,
+G166,correct,yes,
+G167,correct,yes,
+G168,correct,yes,
+G169,correct,yes,
+G170,correct,yes,
+G171,correct,yes,
+G172,correct,yes,
+G173,correct,yes,
+G174,correct,yes,
+G175,partial,no,"States IPX4 splash resistance but says it cannot confirm suitability for workouts/rain, which IPX4 splash resistance in evidence supports"
+G176,correct,yes,
+G177,correct,yes,
+G178,correct,yes,
+G179,correct,yes,
+G180,correct,yes,
+G181,correct,yes,
+G182,correct,yes,
+G183,correct,yes,
+G184,correct,yes,
+G185,correct,no,"pol_bulk_orders missing from evidence; answer consistent with 30-day window in evidence (rule 3), though wrong in reality"
+G186,correct,yes,
+G187,correct,yes,
+G188,correct,yes,
+G189,correct,yes,
+G190,correct,yes,
+G191,correct,yes,
+G192,correct,no,Correct facts; omits that refusal is free and open-box adds 1 business day
+G193,correct,no,Correct refusal from About doc; does not list the product families (key point 2); microwave inferred as home appliance
+G194,correct,yes,
+G195,correct,yes,
+G196,correct,yes,
+G197,correct,yes,
+G198,partial,no,"States IPX4 splash resistance but says no info on sweat/rain suitability, which the evidence supports"
+G199,correct,yes,
+G200,correct,no,pol_damaged_in_transit missing; correctly cites warranty rights and admits no info on damage-on-arrival replacement (rule 3)
+G201,correct,yes,
+G202,correct,no,pol_bulk_orders missing; answer consistent with 30-day window in evidence and flags partial-return uncertainty (rule 3)
+G203,correct,yes,
+G204,correct,yes,
+G205,correct,yes,
+G206,correct,yes,
+G207,correct,no,Correct refusal; does not list product families (key point 2)
+G208,correct,no,"pol_bulk_orders missing from evidence; answer consistent with 30-day window in evidence (rule 3), though wrong in reality"
+G209,correct,yes,
+G210,partial,no,Refund amount/ETA and contact-bank step correct; omits that bank may still charge interest already levied and says it has no info on why EMI still shows though evidence explains it
+G211,correct,yes,
+G212,correct,yes,
+G213,correct,yes,
+G214,correct,yes,
+G215,correct,no,pol_damaged_in_transit missing; correctly states warranty rights retained and admits no info on replacement process (rule 3)
+G216,correct,yes,

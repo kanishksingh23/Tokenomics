@@ -1112,6 +1112,16 @@ but the 3→4 gap isn't necessarily the same as 4→5.
 **What it is:** how much two graders agree, **after removing agreement that would happen by chance**.
 0 = no better than chance, 1 = perfect. We require **κ ≥ 0.6** before trusting an AI judge.
 **Phase 0:** κ was 0.50 between the human and AI grades, so the AI judge needs more calibration.
+**Final run (Dec 2026):** κ = 0.10 on 72 answers although the two graders agreed on 86% of them.
+
+### Kappa paradox (prevalence problem)
+**What it is:** when almost every item falls in one category, two graders agree by chance most of
+the time, so κ can be very low even when they agree on nearly everything.
+**Example:** two teachers mark 72 essays; both give "pass" to almost all. They agree on 62, but
+chance alone would give about 61 agreements, so κ comes out near 0.1.
+**In our project:** the final human check, where nearly every answer was "correct". Raw agreement
+86.1%, chance 84.6%, κ 0.10. The registered rule still applies (κ < 0.6 → the human grades
+decide C2), and the report shows both numbers.
 
 ### RAGAS
 **What it is:** a toolkit that scores answers on:

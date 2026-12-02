@@ -1,0 +1,55 @@
+gid,verdict,confident,notes
+G055,correct,yes,
+G056,correct,yes,
+G057,correct,yes,
+G058,correct,yes,
+G059,correct,yes,
+G060,correct,yes,
+G061,correct,yes,
+G062,correct,yes,
+G063,correct,no,Omits that replacement units may be factory refurbished (key point 3); core answer correct
+G064,correct,yes,
+G065,correct,no,Correct on Sunset meaning and 12 months; omits that breaking changes ship as a new URL path version
+G066,correct,yes,
+G067,correct,yes,
+G068,correct,yes,
+G069,correct,yes,
+G070,correct,yes,
+G071,correct,yes,
+G072,correct,yes,
+G073,partial,no,Correctly says no appliances but omits what TechStore does sell (key point 2); microwaves not named in evidence but covered by home appliances
+G074,correct,yes,
+G075,correct,yes,
+G076,correct,yes,
+G077,correct,yes,
+G078,correct,yes,
+G079,correct,no,"Gives courier, tracking ID and ETA correctly; omits item and Cash on Delivery total of Rs 15,999 (key point 3)"
+G080,correct,yes,pol_damaged_in_transit missing; answer states only what the exclusion doc says and admits the gap (rule 3)
+G081,correct,yes,
+G082,correct,yes,
+G083,correct,yes,
+G084,correct,yes,
+G085,correct,no,"Adds 'not heavy rain or immersion', a general IPX4 inference not stated in evidence"
+G086,correct,yes,
+G087,correct,no,Omits refurbished-replacement point (key point 3); core answer correct
+G088,correct,yes,
+G089,correct,yes,
+G090,correct,no,Very brief; omits inherit-remaining-warranty rule statement and refurbished point
+G091,correct,yes,
+G092,correct,yes,
+G093,correct,yes,
+G094,correct,yes,
+G095,correct,yes,
+G096,correct,yes,
+G097,correct,yes,
+G098,correct,no,pol_bulk_orders missing from evidence; answer is consistent with the 30-day policy given and admits gap on partial return; a grader could treat the eligibility claim as wrong
+G099,correct,yes,
+G100,correct,yes,Redundant second sentence (style only)
+G101,correct,yes,
+G102,correct,yes,
+G103,correct,yes,
+G104,partial,no,"Covers monitors above 27 inches and laptops needing no installation, but says it lacks info on laptop demos and omits 48-hour scheduling and raising the request from Orders"
+G105,wrong,no,Deadline given as 8 October (8 days from today); 30 days from 9 September delivery is 9 October; off-by-one counting
+G106,correct,yes,
+G107,correct,yes,
+G108,correct,yes,

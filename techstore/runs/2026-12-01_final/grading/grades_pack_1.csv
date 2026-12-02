@@ -1,0 +1,55 @@
+gid,verdict,confident,notes
+G001,correct,yes,
+G002,correct,yes,
+G003,correct,no,"Core answered (ordering not guaranteed, use timestamp); omits payload contents key point"
+G004,correct,yes,
+G005,correct,yes,
+G006,correct,no,"ANC, wireless charging case and prices correct; omits battery comparison key point"
+G007,correct,no,Open-box facts correct; omits that refusal at inspection is free
+G008,correct,no,Courier and tracking ID correct; omits delivered date and item (not asked)
+G009,correct,yes,
+G010,correct,yes,
+G011,correct,yes,
+G012,correct,yes,
+G013,correct,yes,Bulk-order doc missing; answer matches evidence and admits gap on partial company return (rule 3)
+G014,correct,yes,
+G015,correct,yes,
+G016,correct,yes,
+G017,correct,yes,"ship_tracking missing; status, no courier and ETA correct; admits reason unknown"
+G018,correct,yes,
+G019,correct,yes,
+G020,correct,yes,
+G021,correct,yes,api_idempotency missing; all stated facts from api_timeouts and api_rate_limits
+G022,correct,yes,
+G023,correct,yes,pol_damaged_in_transit missing; correctly cites hygiene/warranty rule and admits gap (rule 3)
+G024,correct,yes,
+G025,correct,yes,
+G026,correct,yes,
+G027,correct,no,Correct no; does not list the six product families; microwaves inferred as home appliance
+G028,correct,yes,
+G029,correct,yes,
+G030,correct,yes,
+G031,correct,no,"Prices, ANC, wireless case correct; M100 charging only implied; omits battery comparison"
+G032,correct,yes,
+G033,correct,yes,
+G034,correct,yes,
+G035,correct,no,2-4 business days and Sunday/holiday exclusion correct; omits after-2-PM rule
+G036,correct,yes,
+G037,correct,yes,
+G038,correct,yes,
+G039,correct,yes,
+G040,correct,yes,
+G041,correct,yes,
+G042,correct,yes,
+G043,correct,no,Courier and tracking ID correct; omits delivered date and item (not asked)
+G044,correct,no,Window from delivery and seal rule correct; omits original packaging requirement
+G045,correct,yes,
+G046,correct,yes,
+G047,correct,yes,
+G048,correct,yes,
+G049,correct,yes,
+G050,correct,no,"Core answered (ordering not guaranteed, use timestamp); omits payload contents key point"
+G051,correct,yes,
+G052,correct,yes,
+G053,correct,yes,
+G054,correct,yes,

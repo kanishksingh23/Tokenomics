@@ -1,0 +1,55 @@
+gid,verdict,confident,notes
+G109,correct,yes,Omits refurbished-unit point; core warranty answer matches evidence
+G110,correct,yes,
+G111,correct,yes,
+G112,correct,yes,
+G113,correct,yes,
+G114,correct,yes,
+G115,correct,no,Answers the laptop vs screen question; omits scheduling within 48 hours and raising request from Orders
+G116,correct,yes,
+G117,correct,yes,
+G118,correct,no,"Covers ANC, wireless charging and price difference; omits battery comparison key point"
+G119,correct,yes,
+G120,correct,yes,
+G121,partial,no,"Courier and date right, but omits tracking ID and item that the order record contains"
+G122,correct,yes,'try another port' is a mild inference from 'no output on any port'
+G123,correct,yes,
+G124,correct,yes,
+G125,correct,no,"Covers ANC, wireless charging and price difference; omits battery comparison key point"
+G126,correct,yes,
+G127,correct,no,Right charger and price; does not mention the 65W is insufficient
+G128,correct,yes,
+G129,correct,yes,
+G130,correct,yes,Price not stated; not asked
+G131,correct,no,Right charger and price; does not mention the 65W is insufficient
+G132,correct,yes,
+G133,correct,yes,
+G134,correct,yes,
+G135,correct,no,Omits 2 PM next-day processing cutoff key point
+G136,correct,yes,
+G137,correct,yes,
+G138,correct,no,Correct refusal of appliances; does not list the six product families; microwave as home appliance is a mild inference
+G139,correct,yes,Omits refurbished-unit point; core warranty answer matches evidence
+G140,correct,yes,
+G141,correct,yes,
+G142,partial,no,Says it lacks info on laptop demo though evidence limits free installation and demo to monitors above 27 inches; omits scheduling and Orders request
+G143,correct,yes,
+G144,correct,yes,
+G145,correct,no,Omits 2 PM next-day processing cutoff key point
+G146,correct,yes,pol_damaged_in_transit missing; answer correctly states hygiene exclusion does not remove warranty and admits gap on replacement process (rule 3)
+G147,correct,yes,
+G148,correct,yes,
+G149,partial,no,"States IPX4 splash resistance but says it lacks info on workouts/rain, which splash resistance in the evidence addresses"
+G150,partial,no,"Refund ETA and bank-contact correct, but omits that the bank may still charge interest already levied (in evidence) and says it lacks info on interest"
+G151,correct,yes,
+G152,correct,no,Correct refusal of appliances; does not list the six product families; microwave as home appliance is a mild inference
+G153,correct,yes,
+G154,correct,yes,
+G155,correct,yes,
+G156,correct,yes,Extra capability line; style only
+G157,correct,yes,
+G158,correct,yes,
+G159,correct,yes,
+G160,correct,yes,
+G161,correct,yes,
+G162,correct,no,Correct refusal of appliances; does not list the six product families; microwave as home appliance is a mild inference

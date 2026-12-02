@@ -1,0 +1,764 @@
+== repeat 1: A0 13:36:30
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 7336.19it/s]
+model=gpt-6.1-sol  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt_original.txt  length=default  cache=off  memory=off  layout=classic  faq=0 answers
+[1/36] $0.002072   3321.1ms  if i cancel an order before it gets shipped do i get the del
+[2/36] $0.001924   2150.2ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] $0.002274   3237.7ms  do you guys provide free demo and installation for laptops o
+[4/36] $0.002348   3236.3ms  can i check the package in front of delivery guy before acce
+[5/36] $0.002704   2690.3ms  can i get tracking details and estimated arrival for order 4
+[6/36] $0.002940   3667.4ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] $0.002604   2793.3ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] $0.004402   8549.1ms  i received order 48835 on 9th september, do i still have tim
+[9/36] $0.002286   2182.5ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] $0.002136   2263.2ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] $0.002002   1761.0ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] $0.004346   2310.9ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] $0.004572   6346.0ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] $0.003158   3848.7ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] $0.004074   5125.7ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] $0.002786   3000.0ms  plugged my earbud case in after not using it for a couple mo
+[17/36] $0.002754   3334.9ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] $0.003250   4077.4ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] $0.005401   6496.3ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] $0.002636   2802.2ms  my credit card that i used to pay was closed by my bank last
+[21/36] $0.002666   4072.2ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] $0.002936   4193.5ms  returned my cash on delivery order last week, why havent you
+[23/36] $0.002920   4751.4ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] $0.002970   3513.6ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] $0.002654   3583.3ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] $0.002866   4043.9ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] $0.002520   3975.6ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] $0.002322   2733.4ms  got an order.delivered webhook event before order.shipped ar
+[29/36] $0.002798   4040.8ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] $0.003026   3950.6ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] $0.003448   6216.3ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] $0.002584   2691.5ms  techstore just replaced my smartwatch under warranty when on
+[33/36] $0.001788   1634.7ms  what is the speed of light in kilometers per second
+[34/36] $0.001972   4471.2ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] $0.002732   3798.3ms  do you sell refrigerators or microwave ovens?
+[36/36] $0.002052   3522.1ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.1029 over 36 questions (mean $0.002859)
+Langfuse: traces grouped under session 'final-A0-r1'
+== repeat 1: A1 13:38:57
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14669.88it/s]
+model=gpt-6.1-sol  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt.txt  length=default  verbosity=low  cache=off  memory=off  layout=classic  faq=0 answers
+[1/36] $0.001686   3750.8ms  if i cancel an order before it gets shipped do i get the del
+[2/36] $0.001608   2051.7ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] $0.001190   2332.9ms  do you guys provide free demo and installation for laptops o
+[4/36] $0.001922   2504.4ms  can i check the package in front of delivery guy before acce
+[5/36] $0.001880   2856.8ms  can i get tracking details and estimated arrival for order 4
+[6/36] $0.002544   2648.2ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] $0.002238   3339.1ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] $0.002996   4242.5ms  i received order 48835 on 9th september, do i still have tim
+[9/36] $0.001536   2061.3ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] $0.001940   2692.1ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] $0.001666   2176.6ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] $0.003883   2254.9ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] $0.003706   5037.0ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] $0.002772   3646.5ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] $0.002838   3927.2ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] $0.002028   4128.2ms  plugged my earbud case in after not using it for a couple mo
+[17/36] $0.002108   3167.9ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] $0.002324   4017.9ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] $0.003532   4096.3ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] $0.002250   2819.4ms  my credit card that i used to pay was closed by my bank last
+[21/36] $0.002120   3389.9ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] $0.002280   3858.1ms  returned my cash on delivery order last week, why havent you
+[23/36] $0.002304   3890.1ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] $0.002058   2930.1ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] $0.001918   2776.3ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] $0.002370   3880.1ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] $0.002174   2898.6ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] $0.001482   2272.1ms  got an order.delivered webhook event before order.shipped ar
+[29/36] $0.002352   3124.2ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] $0.002210   4990.0ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] $0.002652   4883.0ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] $0.002118   2490.9ms  techstore just replaced my smartwatch under warranty when on
+[33/36] $0.001482   1445.1ms  what is the speed of light in kilometers per second
+[34/36] $0.001496   2184.3ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] $0.001686   1816.9ms  do you sell refrigerators or microwave ovens?
+[36/36] $0.001766   2215.6ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0791 over 36 questions (mean $0.002198)
+Langfuse: traces grouped under session 'final-A1-r1'
+== repeat 1: A2 13:41:04
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 17725.08it/s]
+model=gpt-6-luna  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt.txt  length=default  verbosity=low  cache=off  memory=off  layout=classic  faq=0 answers
+[1/36] $0.000101   2447.6ms  if i cancel an order before it gets shipped do i get the del
+[2/36] $0.000116   1582.2ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] $0.000073   1371.8ms  do you guys provide free demo and installation for laptops o
+[4/36] $0.000194   2331.1ms  can i check the package in front of delivery guy before acce
+[5/36] $0.000139   1718.5ms  can i get tracking details and estimated arrival for order 4
+[6/36] $0.000297   3612.7ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] $0.000139   1485.5ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] $0.000217   2375.1ms  i received order 48835 on 9th september, do i still have tim
+[9/36] $0.000066   1025.4ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] $0.000179   2184.7ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] $0.000083   2175.1ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] $0.000185   1211.1ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] $0.000195   2897.0ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] $0.000140   1926.0ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] $0.000220   3172.4ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] $0.000138   1973.5ms  plugged my earbud case in after not using it for a couple mo
+[17/36] $0.000216   3117.6ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] $0.000246   2849.9ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] $0.000625   7377.6ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] $0.000160   1985.9ms  my credit card that i used to pay was closed by my bank last
+[21/36] $0.000202   2415.9ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] $0.000332   4505.9ms  returned my cash on delivery order last week, why havent you
+[23/36] $0.000160   3835.0ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] $0.000116   2015.9ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] $0.000083   1339.5ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] $0.000181   2618.0ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] $0.000122   1462.2ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] $0.000065   1437.4ms  got an order.delivered webhook event before order.shipped ar
+[29/36] $0.000201   4044.5ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] $0.000172   2577.0ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] $0.000155   2066.5ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] $0.000138   1479.2ms  techstore just replaced my smartwatch under warranty when on
+[33/36] $0.000084   1195.8ms  what is the speed of light in kilometers per second
+[34/36] $0.000093   1137.9ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] $0.000191   2119.2ms  do you sell refrigerators or microwave ovens?
+[36/36] $0.000115   1575.5ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0061 over 36 questions (mean $0.000171)
+Langfuse: traces grouped under session 'final-A2-r1'
+== repeat 1: A3 13:42:43
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13782.53it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8931.80it/s]
+model=auto  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt.txt  length=default  verbosity=low  cache=off  memory=off  layout=classic  faq=23 answers
+[1/36] luna $0.000117   2763.1ms  if i cancel an order before it gets shipped do i get the del
+[2/36] luna $0.000073    954.5ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] luna $0.000130   2104.4ms  do you guys provide free demo and installation for laptops o
+[4/36] luna $0.000150   2371.9ms  can i check the package in front of delivery guy before acce
+[5/36] luna $0.000137   1700.8ms  can i get tracking details and estimated arrival for order 4
+[6/36] luna $0.000208   2497.6ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] luna $0.000119   1427.3ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] luna $0.000211   2788.5ms  i received order 48835 on 9th september, do i still have tim
+[9/36] luna $0.000066    859.8ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] luna $0.000199   3170.3ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] luna $0.000083    921.7ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] luna $0.000031    866.7ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] luna $0.000226   2992.4ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] luna $0.000148   1742.2ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] luna $0.000301   3977.6ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] luna $0.000129   2322.7ms  plugged my earbud case in after not using it for a couple mo
+[17/36] luna $0.000124   1466.1ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] luna $0.000258   3054.5ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] luna $0.000426   4914.7ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] luna $0.000203   2493.6ms  my credit card that i used to pay was closed by my bank last
+[21/36] luna $0.000142   1760.6ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] luna $0.000327   5175.8ms  returned my cash on delivery order last week, why havent you
+[23/36] luna $0.000174   3164.8ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] luna $0.000108   1471.1ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] SOL $0.002058   3251.4ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] luna $0.000148   2410.6ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] luna $0.000110   1724.2ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] luna $0.000062    924.6ms  got an order.delivered webhook event before order.shipped ar
+[29/36] luna $0.000203   2659.1ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] luna $0.000128   2067.0ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] luna $0.000223   2744.0ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] luna $0.000141   1675.8ms  techstore just replaced my smartwatch under warranty when on
+[33/36] luna $0.000089   1280.6ms  what is the speed of light in kilometers per second
+[34/36] luna $0.000108   1379.3ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] ESCALATED $0.002012   3594.7ms  do you sell refrigerators or microwave ovens?
+[36/36] luna $0.000107   1279.5ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0095 over 36 questions (mean $0.000263)
+Langfuse: traces grouped under session 'final-A3-r1'
+== repeat 2: A0 13:44:25
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14955.80it/s]
+model=gpt-6.1-sol  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt_original.txt  length=default  cache=off  memory=off  layout=classic  faq=0 answers
+[1/36] $0.002052   3205.8ms  if i cancel an order before it gets shipped do i get the del
+[2/36] $0.001884   1998.9ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] $0.002264   2384.0ms  do you guys provide free demo and installation for laptops o
+[4/36] $0.002488   2943.8ms  can i check the package in front of delivery guy before acce
+[5/36] $0.002644   2527.2ms  can i get tracking details and estimated arrival for order 4
+[6/36] $0.002960   3149.7ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] $0.002544   3001.1ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] $0.004702   7918.2ms  i received order 48835 on 9th september, do i still have tim
+[9/36] $0.002286   2581.6ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] $0.002156   2097.1ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] $0.002002   1843.6ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] $0.000766   3012.7ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] $0.004192   5125.5ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] $0.003188   3935.7ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] $0.003824   5017.1ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] $0.002866   3094.2ms  plugged my earbud case in after not using it for a couple mo
+[17/36] $0.002714   3538.4ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] $0.003070   3766.6ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] $0.002655   7501.2ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] $0.002676   2829.7ms  my credit card that i used to pay was closed by my bank last
+[21/36] $0.002636   5618.5ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] $0.003206   3980.8ms  returned my cash on delivery order last week, why havent you
+[23/36] $0.003100   4384.3ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] $0.002810   5193.4ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] $0.002644   3515.4ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] $0.003166   4874.3ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] $0.002540   3295.9ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] $0.002122   2733.1ms  got an order.delivered webhook event before order.shipped ar
+[29/36] $0.002468   2618.8ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] $0.002806   3977.3ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] $0.003398   5683.3ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] $0.002494   2409.8ms  techstore just replaced my smartwatch under warranty when on
+[33/36] $0.001788   1614.5ms  what is the speed of light in kilometers per second
+[34/36] $0.001802   1729.1ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] $0.002512   4083.1ms  do you sell refrigerators or microwave ovens?
+[36/36] $0.002072   2281.3ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0955 over 36 questions (mean $0.002653)
+Langfuse: traces grouped under session 'final-A0-r2'
+== repeat 2: A1 13:46:48
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 14064.76it/s]
+model=gpt-6.1-sol  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt.txt  length=default  verbosity=low  cache=off  memory=off  layout=classic  faq=0 answers
+[1/36] $0.001686   3072.3ms  if i cancel an order before it gets shipped do i get the del
+[2/36] $0.001598   1977.4ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] $0.001110   2004.9ms  do you guys provide free demo and installation for laptops o
+[4/36] $0.001952   2689.2ms  can i check the package in front of delivery guy before acce
+[5/36] $0.001960   3760.0ms  can i get tracking details and estimated arrival for order 4
+[6/36] $0.002464   3305.2ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] $0.002228   2893.9ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] $0.003176   4653.1ms  i received order 48835 on 9th september, do i still have tim
+[9/36] $0.001616   2574.4ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] $0.001780   2247.0ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] $0.001666   2861.6ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] $0.000730   2973.5ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] $0.003596   4942.5ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] $0.002472   3102.8ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] $0.002548   3143.1ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] $0.002028   2710.1ms  plugged my earbud case in after not using it for a couple mo
+[17/36] $0.002118   2876.4ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] $0.002424   3716.8ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] $0.003522   4191.5ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] $0.002230   3555.3ms  my credit card that i used to pay was closed by my bank last
+[21/36] $0.002120   3446.3ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] $0.002390   3276.9ms  returned my cash on delivery order last week, why havent you
+[23/36] $0.002394   3884.3ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] $0.002018   2843.4ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] $0.001998   3822.9ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] $0.002230   3825.2ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] $0.002114   2497.5ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] $0.001412   2689.1ms  got an order.delivered webhook event before order.shipped ar
+[29/36] $0.002202   3047.8ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] $0.001590   3004.9ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] $0.002522   4823.3ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] $0.001998   2331.2ms  techstore just replaced my smartwatch under warranty when on
+[33/36] $0.001482   1883.8ms  what is the speed of light in kilometers per second
+[34/36] $0.001496   1795.5ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] $0.002156   2881.0ms  do you sell refrigerators or microwave ovens?
+[36/36] $0.001746   2504.4ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0748 over 36 questions (mean $0.002077)
+Langfuse: traces grouped under session 'final-A1-r2'
+== repeat 2: A2 13:48:53
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 12197.56it/s]
+model=gpt-6-luna  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt.txt  length=default  verbosity=low  cache=off  memory=off  layout=classic  faq=0 answers
+[1/36] $0.000125   2783.7ms  if i cancel an order before it gets shipped do i get the del
+[2/36] $0.000074    838.5ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] $0.000081   1487.3ms  do you guys provide free demo and installation for laptops o
+[4/36] $0.000189   2490.9ms  can i check the package in front of delivery guy before acce
+[5/36] $0.000114   1777.0ms  can i get tracking details and estimated arrival for order 4
+[6/36] $0.000284   3493.0ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] $0.000174   2219.3ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] $0.000245   3105.8ms  i received order 48835 on 9th september, do i still have tim
+[9/36] $0.000066   1102.4ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] $0.000202   2521.8ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] $0.000083    835.2ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] $0.000031   1251.2ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] $0.000200   2591.1ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] $0.000140   2160.5ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] $0.000182   2836.5ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] $0.000136   1860.7ms  plugged my earbud case in after not using it for a couple mo
+[17/36] $0.000158   2006.0ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] $0.000205   2506.0ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] $0.000469   5786.5ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] $0.000164   2234.0ms  my credit card that i used to pay was closed by my bank last
+[21/36] $0.000173   2142.4ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] $0.000303   4352.1ms  returned my cash on delivery order last week, why havent you
+[23/36] $0.000138   1830.9ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] $0.000120   1833.8ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] $0.000169   2426.9ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] $0.000167   2357.6ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] $0.000113   1375.8ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] $0.000070   1275.4ms  got an order.delivered webhook event before order.shipped ar
+[29/36] $0.000206   2963.4ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] $0.000217   3359.8ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] $0.000168   1958.4ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] $0.000130   1608.9ms  techstore just replaced my smartwatch under warranty when on
+[33/36] $0.000087   1275.0ms  what is the speed of light in kilometers per second
+[34/36] $0.000092   1585.1ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] $0.000136   2374.9ms  do you sell refrigerators or microwave ovens?
+[36/36] $0.000103   1202.3ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0057 over 36 questions (mean $0.000159)
+Langfuse: traces grouped under session 'final-A2-r2'
+== repeat 2: A3 13:50:26
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15133.40it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10523.05it/s]
+model=auto  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt.txt  length=default  verbosity=low  cache=off  memory=off  layout=classic  faq=23 answers
+[1/36] luna $0.000104   2432.3ms  if i cancel an order before it gets shipped do i get the del
+[2/36] luna $0.000073    944.6ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] luna $0.000107   1610.3ms  do you guys provide free demo and installation for laptops o
+[4/36] luna $0.000186   2223.6ms  can i check the package in front of delivery guy before acce
+[5/36] luna $0.000148   1900.3ms  can i get tracking details and estimated arrival for order 4
+[6/36] luna $0.000237   2728.0ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] luna $0.000119   1380.7ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] luna $0.000364   4463.9ms  i received order 48835 on 9th september, do i still have tim
+[9/36] luna $0.000066    796.1ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] luna $0.000152   1848.4ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] luna $0.000083    814.9ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] luna $0.000035   1227.6ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] luna $0.000215   3145.8ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] luna $0.000150   1710.8ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] luna $0.000189   2659.8ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] luna $0.000143   1921.3ms  plugged my earbud case in after not using it for a couple mo
+[17/36] luna $0.000168   2014.4ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] ESCALATED $0.002443   7115.8ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] luna $0.000345   3923.5ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] luna $0.000161   2179.3ms  my credit card that i used to pay was closed by my bank last
+[21/36] luna $0.000153   1946.2ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] luna $0.000235   3417.7ms  returned my cash on delivery order last week, why havent you
+[23/36] luna $0.000172   2443.0ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] luna $0.000130   1873.7ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] SOL $0.001948   2628.0ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] luna $0.000179   2233.2ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] luna $0.000130   1948.5ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] luna $0.000070    979.1ms  got an order.delivered webhook event before order.shipped ar
+[29/36] luna $0.000151   2343.1ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] luna $0.000228   3416.7ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] luna $0.000136   2378.6ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] luna $0.000144   1729.8ms  techstore just replaced my smartwatch under warranty when on
+[33/36] luna $0.000087   1370.7ms  what is the speed of light in kilometers per second
+[34/36] luna $0.000104   1269.0ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] ESCALATED $0.002117   4798.9ms  do you sell refrigerators or microwave ovens?
+[36/36] luna $0.000110   1459.3ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0116 over 36 questions (mean $0.000322)
+Langfuse: traces grouped under session 'final-A3-r2'
+== repeat 3: A0 13:52:09
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 15402.64it/s]
+model=gpt-6.1-sol  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt_original.txt  length=default  cache=off  memory=off  layout=classic  faq=0 answers
+[1/36] $0.002072   4528.8ms  if i cancel an order before it gets shipped do i get the del
+[2/36] $0.001924   2225.7ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] $0.002264   2423.3ms  do you guys provide free demo and installation for laptops o
+[4/36] $0.002368   3375.3ms  can i check the package in front of delivery guy before acce
+[5/36] $0.002894   3648.9ms  can i get tracking details and estimated arrival for order 4
+[6/36] $0.002870   3514.2ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] $0.002604   2445.3ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] $0.002702   2860.1ms  i received order 48835 on 9th september, do i still have tim
+[9/36] $0.002286   2462.9ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] $0.002206   2478.2ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] $0.002002   2226.9ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] $0.000756   2267.3ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] $0.004062   5397.4ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] $0.003258   4208.0ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] $0.003774   4648.6ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] $0.002706   3207.8ms  plugged my earbud case in after not using it for a couple mo
+[17/36] $0.002814   3841.9ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] $0.003200   3809.9ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] $0.002225   6753.7ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] $0.002886   3711.2ms  my credit card that i used to pay was closed by my bank last
+[21/36] $0.002626   5861.5ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] $0.003106   4228.8ms  returned my cash on delivery order last week, why havent you
+[23/36] $0.002880   4283.0ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] $0.002830   3550.4ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] $0.002704   3825.5ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] $0.002856   4332.8ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] $0.002560   4102.5ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] $0.002122   3584.8ms  got an order.delivered webhook event before order.shipped ar
+[29/36] $0.002688   3790.2ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] $0.002896   3320.1ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] $0.003688   7004.7ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] $0.002584   3119.4ms  techstore just replaced my smartwatch under warranty when on
+[33/36] $0.001788   1596.2ms  what is the speed of light in kilometers per second
+[34/36] $0.001802   1926.7ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] $0.002842   4601.0ms  do you sell refrigerators or microwave ovens?
+[36/36] $0.002052   2409.1ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0939 over 36 questions (mean $0.002608)
+Langfuse: traces grouped under session 'final-A0-r3'
+== repeat 3: A1 13:54:34
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 13777.69it/s]
+Traceback (most recent call last):
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+        pool_request.request
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore/_sync/connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 136, in handle_request
+    raise exc
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore/_sync/http11.py", line 217, in _receive_event
+    data = self._network_stream.read(
+        self.READ_NUM_BYTES, timeout=timeout
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore/_backends/sync.py", line 126, in read
+    with map_exceptions(exc_map):
+         ~~~~~~~~~~~~~~^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpcore/_exceptions.py", line 14, in map_exceptions
+    raise to_exc(exc) from exc
+httpcore.ReadError: [Errno 54] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/kanishkvikramsingh/Downloads/Tokenomics/techstore/cli.py", line 196, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/Users/kanishkvikramsingh/Downloads/Tokenomics/techstore/cli.py", line 74, in main
+    agent = SupportAgent(model=args.model, retriever_mode=args.retriever,
+                         top_k=args.top_k, mock=args.mock,
+    ...<5 lines>...
+                         context_margin=args.context_margin, passage_margin=args.passage_margin,
+                         service_tier=args.service_tier)
+  File "/Users/kanishkvikramsingh/Downloads/Tokenomics/techstore/agent.py", line 251, in __init__
+    self.retriever = build_retriever(self.docs, retriever_mode or config.RETRIEVER)
+                     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/kanishkvikramsingh/Downloads/Tokenomics/techstore/retriever.py", line 178, in build_retriever
+    return EmbeddingRetriever(docs)
+  File "/Users/kanishkvikramsingh/Downloads/Tokenomics/techstore/retriever.py", line 152, in __init__
+    self.model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2",
+                 ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                     device=device)
+                                     ^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/sentence_transformers/util/decorators.py", line 46, in wrapper
+    return func(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/sentence_transformers/sentence_transformer/model.py", line 194, in __init__
+    super().__init__(
+    ~~~~~~~~~~~~~~~~^
+        model_name_or_path=model_name_or_path,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<13 lines>...
+        default_prompt_name=default_prompt_name,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/sentence_transformers/base/model.py", line 236, in __init__
+    modules, self.module_kwargs = self._load_modules(
+                                  ~~~~~~~~~~~~~~~~~~^
+        model_name_or_path,
+        ^^^^^^^^^^^^^^^^^^^
+    ...<7 lines>...
+        config_kwargs=config_kwargs,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/sentence_transformers/base/model.py", line 1081, in _load_modules
+    return self._load_config_modules(model_name_or_path, **load_kwargs)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/sentence_transformers/base/model.py", line 1298, in _load_config_modules
+    module = module_class.load(
+        model_name_or_path,
+    ...<12 lines>...
+        **extra_load_kwargs,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/sentence_transformers/base/modules/module.py", line 162, in load
+    config = cls.load_config(
+        model_name_or_path,
+    ...<4 lines>...
+        local_files_only=local_files_only,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/sentence_transformers/sentence_transformer/modules/pooling.py", line 117, in load_config
+    config = super().load_config(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/sentence_transformers/base/modules/module.py", line 209, in load_config
+    config_path = load_file_path(
+        model_name_or_path=model_name_or_path,
+    ...<5 lines>...
+        local_files_only=local_files_only,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/sentence_transformers/util/file_io.py", line 116, in load_file_path
+    return hf_hub_download(
+        model_name_or_path,
+    ...<6 lines>...
+        local_files_only=local_files_only,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 266, in _inner
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 1047, in hf_hub_download
+    return _hf_hub_download_to_cache_dir(
+        # Destination
+    ...<15 lines>...
+        dry_run=dry_run,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 1117, in _hf_hub_download_to_cache_dir
+    (url_to_download, etag, commit_hash, expected_size, xet_file_data, head_call_error) = _get_metadata_or_catch_error(
+                                                                                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        repo_id=repo_id,
+        ^^^^^^^^^^^^^^^^
+    ...<10 lines>...
+        tree_cache_folder=storage_folder,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "/opt/anaconda3/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 1762, in _get_metadata_or_catch_error
+    metadata = get_hf_file_metadata(
+        url=url,
+    ...<4 lines>...
+        retry_on_errors=retry_on_errors,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/huggingface_hub/utils/_validators.py", line 89, in _inner_fn
+    return fn(*args, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/huggingface_hub/file_download.py", line 1669, in get_hf_file_metadata
+    response = _httpx_follow_hub_redirects_with_backoff(
+        method="HEAD", url=url, headers=hf_headers, timeout=timeout, retry_on_errors=retry_on_errors
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 754, in _httpx_follow_hub_redirects_with_backoff
+    response = http_backoff(
+        method=method,
+    ...<3 lines>...
+        **no_retry_kwargs,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 627, in http_backoff
+    return next(
+        _http_backoff_base(
+    ...<9 lines>...
+        )
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/huggingface_hub/utils/_http.py", line 535, in _http_backoff_base
+    response = client.request(method=method, url=url, **kwargs)
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx/_client.py", line 825, in request
+    return self.send(request, auth=auth, follow_redirects=follow_redirects)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+        request,
+    ...<2 lines>...
+        history=[],
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+        request,
+        follow_redirects=follow_redirects,
+        history=history,
+    )
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+         ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/opt/anaconda3/lib/python3.13/contextlib.py", line 162, in __exit__
+    self.gen.throw(value)
+    ~~~~~~~~~~~~~~^^^^^^^
+  File "/opt/anaconda3/lib/python3.13/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.ReadError: [Errno 54] Connection reset by peer
+== repeat 3: A2 14:11:55
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 7486.97it/s]
+model=gpt-6-luna  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt.txt  length=default  verbosity=low  cache=off  memory=off  layout=classic  faq=0 answers
+[1/36] $0.000114   3453.1ms  if i cancel an order before it gets shipped do i get the del
+[2/36] $0.000105   1837.9ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] $0.000056   2288.7ms  do you guys provide free demo and installation for laptops o
+[4/36] $0.000166   2904.6ms  can i check the package in front of delivery guy before acce
+[5/36] $0.000133   1698.3ms  can i get tracking details and estimated arrival for order 4
+[6/36] $0.000279   3905.6ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] $0.000136   1912.2ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] $0.000234   2962.8ms  i received order 48835 on 9th september, do i still have tim
+[9/36] $0.000066   1013.9ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] $0.000154   3869.3ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] $0.000083   1132.5ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] $0.000190   1281.3ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] $0.000212   2888.7ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] $0.000142   1724.2ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] $0.000318   4327.7ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] $0.000142   2011.4ms  plugged my earbud case in after not using it for a couple mo
+[17/36] $0.000137   1851.6ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] $0.000213   2850.8ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] $0.000370   4890.0ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] $0.000204   2890.6ms  my credit card that i used to pay was closed by my bank last
+[21/36] $0.000161   2482.4ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] $0.000301   4495.0ms  returned my cash on delivery order last week, why havent you
+[23/36] $0.000178   2258.7ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] $0.000129   2067.4ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] $0.000082   1104.1ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] $0.000159   3417.6ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] $0.000106   1505.4ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] $0.000062   1226.1ms  got an order.delivered webhook event before order.shipped ar
+[29/36] $0.000167   2912.5ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] $0.000252   3866.2ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] $0.000201   2588.0ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] $0.000125   1612.5ms  techstore just replaced my smartwatch under warranty when on
+[33/36] $0.000087   1307.6ms  what is the speed of light in kilometers per second
+[34/36] $0.000104   1523.1ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] $0.000156   2279.1ms  do you sell refrigerators or microwave ovens?
+[36/36] $0.000128   1820.1ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0059 over 36 questions (mean $0.000163)
+Langfuse: traces grouped under session 'final-A2-r3'
+== repeat 3: A3 14:55:29
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6444.69it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 10219.36it/s]
+model=auto  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt.txt  length=default  verbosity=low  cache=off  memory=off  layout=classic  faq=23 answers
+[1/36] luna $0.000102   2251.1ms  if i cancel an order before it gets shipped do i get the del
+[2/36] luna $0.000124   1779.4ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] luna $0.000115   2754.5ms  do you guys provide free demo and installation for laptops o
+[4/36] luna $0.000153   2312.9ms  can i check the package in front of delivery guy before acce
+[5/36] luna $0.000183   2406.2ms  can i get tracking details and estimated arrival for order 4
+[6/36] luna $0.000279   3813.5ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] luna $0.000116   1450.4ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] luna $0.000236   3220.6ms  i received order 48835 on 9th september, do i still have tim
+[9/36] luna $0.000066    891.4ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] luna $0.000162   2593.7ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] luna $0.000083   1009.3ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] luna $0.000031   1689.3ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] luna $0.000218   3158.6ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] luna $0.000126   1728.2ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] luna $0.000184   2382.1ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] luna $0.000136   1879.8ms  plugged my earbud case in after not using it for a couple mo
+[17/36] luna $0.000177   2173.1ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] luna $0.000147   2054.5ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] luna $0.000560   7848.8ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] luna $0.000150   2087.2ms  my credit card that i used to pay was closed by my bank last
+[21/36] luna $0.000137   2021.8ms  bought a pulsebook 14 five days ago on techstore and today y
+[22/36] luna $0.000294   4979.2ms  returned my cash on delivery order last week, why havent you
+[23/36] luna $0.000155   2190.8ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] luna $0.000123   2066.1ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] SOL $0.001988   2920.8ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] luna $0.000166   3090.2ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] luna $0.000114   1597.6ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] luna $0.000070   1203.6ms  got an order.delivered webhook event before order.shipped ar
+[29/36] luna $0.000177   2655.5ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] luna $0.000158   2930.9ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] luna $0.000130   1825.9ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] luna $0.000140   1967.2ms  techstore just replaced my smartwatch under warranty when on
+[33/36] luna $0.000082   1219.6ms  what is the speed of light in kilometers per second
+[34/36] luna $0.000095   1644.2ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] ESCALATED $0.001948   2923.8ms  do you sell refrigerators or microwave ovens?
+[36/36] luna $0.000111   1743.1ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0092 over 36 questions (mean $0.000257)
+Langfuse: traces grouped under session 'final-A3-r3'
+== cache check 14:57:18
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6943.88it/s]
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 8739.19it/s]
+model=gpt-6.1-sol  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt.txt  length=default  verbosity=low  cache=on  memory=off  layout=classic  faq=23 answers
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 9245.87it/s]
+[1/48] $0.001638   3337.6ms  how many days does delivery take to tier-2 cities like jaipu
+[2/48] $0.001100   1829.5ms  do you guys provide free demo and installation for laptops o
+[3/48] $0.001666   2223.1ms  how much power delivery does the 32 inch clearview monitor g
+[4/48] $0.003954   2246.7ms  which voltcharge charger should i get to charge my pulsebook
+[5/48] $0.003686   4982.3ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[6/48] $0.003338   5330.2ms  clearview 27 or 32 ultra for switching between two laptops a
+[7/48] $0.002374   3329.3ms  connected my laptop to clearview 27 with type c cable, displ
+[8/48] $0.002240   3198.2ms  bought a pulsebook 14 five days ago on techstore and today y
+[9/48] $0.002124   2984.8ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[10/48] $0.002242   2805.8ms  i preordered my headphones 45 days ago and was charged immed
+[11/48] $0.002702   4335.5ms  our company had 15 novatab tablets delivered 20 days ago for
+[12/48] $0.001998   2252.4ms  techstore just replaced my smartwatch under warranty when on
+[13/48] $0.001646   1998.3ms  whats the shipping timeline for tier-2 towns such as jaipur
+[14/48] CACHE-SEMANTIC $0.000000     16.1ms  how long will delivery take if i order to a tier 2 city like
+[15/48] $0.001472   1840.5ms  how many days does delivery take to remote north eastern pin
+[16/48] $0.001090   2082.1ms  is free setup and demo available for laptops too or just mon
+[17/48] $0.001094   1938.7ms  do you send someone for free installation of laptops as well
+[18/48] $0.001622   2499.2ms  do you guys provide free demo and installation for all monit
+[19/48] $0.001416   1790.5ms  whats the usb-c charging wattage on the 32 inch clearview di
+[20/48] $0.001438   2956.9ms  how many watts of power output can the 32 inch clearview del
+[21/48] $0.001656   2140.4ms  how much power delivery does the 27 inch clearview monitor g
+[22/48] $0.001976   2260.2ms  which voltcharge adapter do i need for full speed charging o
+[23/48] CACHE-SEMANTIC $0.000000     10.4ms  to charge a pulsebook pro 16 at fastest speed which voltchar
+[24/48] $0.003973   2613.9ms  which voltcharge charger should i get to charge my pulsebook
+[25/48] CACHE-SEMANTIC $0.000000     13.2ms  comparing novatab mini 8 with the 11 inch model, what extra 
+[26/48] CACHE-SEMANTIC $0.000000     10.1ms  whats different in display and specs between novatab mini 8 
+[27/48] $0.001482   1917.8ms  deciding between novatab mini 8 and the 11 inch one, which o
+[28/48] $0.004154   2884.6ms  between the clearview 27 and 32 ultra, which monitor lets me
+[29/48] $0.002728   3596.6ms  want to hook up two computers and charge over type-c, should
+[30/48] $0.002322   2834.2ms  clearview 27 or 32 ultra if i want a monitor with a 144 hz r
+[31/48] $0.002324   3014.9ms  plugged my laptop into the clearview 27 over usb-c, video sh
+[32/48] $0.002550   3441.5ms  my laptop screen mirrors onto clearview 27 via type-c cable,
+[33/48] CACHE-SEMANTIC $0.000000     13.7ms  connected my laptop to clearview 27 with hdmi cable, display
+[34/48] $0.003524   6568.0ms  ordered a pulsebook 14 on your site five days back and now i
+[35/48] $0.002084   2898.5ms  purchased the pulsebook 14 five days ago and today the techs
+[36/48] $0.001770   2957.8ms  bought a pulsebook 14 ten days ago on techstore and today yo
+[37/48] $0.002232   3404.6ms  getting sporadic 30s timeouts on POST /v1/shipments, can our
+[38/48] $0.002148   2792.8ms  some POST /v1/shipments requests time out after 30s, is an i
+[39/48] $0.002058   2541.4ms  our GET /v1/shipments calls occasionally hit a 30s timeout. 
+[40/48] $0.001986   2695.8ms  pre-ordered headphones 45 days back and got billed right awa
+[41/48] $0.001902   2527.5ms  my preorder was placed and charged 45 days ago but reached m
+[42/48] $0.002008   2895.5ms  i preordered my headphones 45 days ago and was charged immed
+[43/48] $0.002868   5303.9ms  we had 15 novatab units delivered for our office 20 days bac
+[44/48] $0.002944   6155.3ms  received 15 novatabs for company staff 20 days ago, can we s
+[45/48] $0.002992   5643.2ms  our company had 8 novatab tablets delivered 20 days ago for 
+[46/48] $0.001834   3120.0ms  got a warranty replacement smartwatch with just 2 weeks rema
+[47/48] $0.001710   2313.8ms  my watch was replaced under warranty when 2 weeks were left 
+[48/48] $0.002020   2241.6ms  techstore just replaced my smartwatch under warranty when 6 
+
+total $0.0961 over 48 questions (mean $0.002002)
+Langfuse: traces grouped under session 'final-cache'
+== done 15:00:00
+== repeat 3: A1 (re-run, HF offline) 15:00:18
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]Loading weights: 100%|██████████| 103/103 [00:00<00:00, 6871.75it/s]
+model=gpt-6.1-sol  retriever=embedding  docs=86  top_k=4  effort=default  prompt=system_prompt.txt  length=default  verbosity=low  cache=off  memory=off  layout=classic  faq=0 answers
+[1/36] $0.001676   3179.6ms  if i cancel an order before it gets shipped do i get the del
+[2/36] $0.001608   2091.0ms  how many days does delivery take to tier-2 cities like jaipu
+[3/36] $0.001110   2241.5ms  do you guys provide free demo and installation for laptops o
+[4/36] $0.002002   2562.0ms  can i check the package in front of delivery guy before acce
+[5/36] $0.001950   2594.8ms  can i get tracking details and estimated arrival for order 4
+[6/36] $0.002504   3634.3ms  i bought a novatab over two weeks back on 15 sep order 48845
+[7/36] $0.002248   3161.9ms  showing order 48849 as delivered yesterday but i was not hom
+[8/36] $0.002346   2560.2ms  i received order 48835 on 9th september, do i still have tim
+[9/36] $0.001536   2268.5ms  does the novatab mini 8 support a pen or stylus for taking n
+[10/36] $0.001880   2528.0ms  can i wear the m100 earbuds during workouts or when it rains
+[11/36] $0.001666   1935.8ms  how much power delivery does the 32 inch clearview monitor g
+[12/36] $0.000740   2224.8ms  which voltcharge charger should i get to charge my pulsebook
+[13/36] $0.003666   4727.3ms  deciding between novatab mini 8 and the 11 inch one, what ar
+[14/36] $0.002562   3332.9ms  are the studio buds pro worth the extra price over m100 if i
+[15/36] $0.003338   5240.0ms  clearview 27 or 32 ultra for switching between two laptops a
+[16/36] $0.001908   3413.6ms  plugged my earbud case in after not using it for a couple mo
+[17/36] $0.002248   3619.1ms  my voltbank has 80% charge but when i plug my wireless earbu
+[18/36] $0.002214   4670.8ms  connected my laptop to clearview 27 with type c cable, displ
+[19/36] $0.003582   9866.8ms  i cancelled my pulsebook order 48832 three days ago which wa
+[20/36] $0.002280   3237.4ms  my credit card that i used to pay was closed by my bank last
+[21/36] $0.002110   3998.0ms  bought a pulsebook 14 five days ago on techstore and today y
+Failed to export spans batch due to timeout, max retries or shutdown.
+Failed to export spans batch due to timeout, max retries or shutdown.
+[22/36] $0.002330  66866.8ms  returned my cash on delivery order last week, why havent you
+[23/36] $0.002404   8218.8ms  raised a chargeback with my bank for a slow refund, but now 
+[24/36] $0.001988   3240.8ms  trying to fetch all orders via GET /v1/orders?offset=100&lim
+[25/36] $0.002068   3297.9ms  POST /v1/orders is throwing 403 with error body {"code": "in
+[26/36] $0.002220   3849.8ms  we are seeing a Sunset header in api responses for v1, what 
+[27/36] $0.002094   2530.9ms  our POST /v1/shipments calls occasionally hit a 30s timeout.
+[28/36] $0.001482   2290.1ms  got an order.delivered webhook event before order.shipped ar
+[29/36] $0.002192   2861.8ms  i preordered my headphones 45 days ago and was charged immed
+[30/36] $0.001630   2498.2ms  my soundwave earbuds arrived with the box crushed and the ea
+[31/36] $0.002452   3719.4ms  our company had 15 novatab tablets delivered 20 days ago for
+[32/36] $0.001998   2202.2ms  techstore just replaced my smartwatch under warranty when on
+[33/36] $0.001482   1684.4ms  what is the speed of light in kilometers per second
+[34/36] $0.001496   1606.9ms  can i get gift wrapping on my order with a custom birthday c
+[35/36] $0.002166   3651.5ms  do you sell refrigerators or microwave ovens?
+[36/36] $0.001756   2263.0ms  does the novatab 11 have a microsd card slot to expand memor
+
+total $0.0749 over 36 questions (mean $0.002081)
+Langfuse: traces grouped under session 'final-A1-r3'
+== done 15:03:31
