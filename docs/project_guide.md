@@ -1,4 +1,4 @@
-# Tokenomics: the complete project guide
+  # Tokenomics: the complete project guide
 
 Everything in one place, for preparing the presentation and viva: how the system works, every
 technique explained with an everyday comparison, the tech stack and the technical questions
@@ -6,9 +6,11 @@ examiners ask, and **every folder and file**: what it is, what it does, and what
 is missing.
 
 Terms are explained as they come up; the full glossary is [LEARNING.md](../LEARNING.md).
-Numbers in this guide are from the **64 development questions** (already public in
-[TECHNIQUES.md](../TECHNIQUES.md)). Final test-set results live in
-`techstore/runs/2026-12-01_final/` once the human check is finished.
+Numbers in the technique sections are from the **64 development questions** we built on. The
+final claims come from the **36 frozen test questions** (1 Dec 2026): **−89.6% cost** (C1 holds),
+quality within the pre-registered margin on the human-graded repeat (C2 holds, narrowly), routing
+no better than random (C3 not supported), one response-cache false hit (C4 fails). Full results:
+[techstore/runs/2026-12-01_final/results.md](../techstore/runs/2026-12-01_final/results.md).
 
 ---
 
@@ -842,7 +844,7 @@ in `TECHNIQUES.md`.
 | `2026-11-26_routing/` | Technique 14, evaluated for free by replay |
 | `2026-11-29_batch/` | Technique 11 built (mock) |
 | `2026-11-30_live_checks/` | Live routing, Batch and Flex checks on dev questions; prices re-checked; Rahul's grade check |
-| `2026-12-01_final/` | **The final, pre-registered run** (not yet committed: it holds the answer key, so it stays local until the human check is done) |
+| `2026-12-01_final/` | **The final, pre-registered run**: the answers of every setup and repeat, the AI and human grades, the answer key, the analysis scripts, `results.md` (the final claims) and `NOTES.md` (how it was run, two deviations) |
 | `PENDING_CREDITS.md` | The list of tests that needed real API credit, and their status |
 
 File types you'll see in there:
@@ -863,7 +865,7 @@ evidence. The examiner can't verify anything.
 | File | What it is | If missing |
 |---|---|---|
 | `evaluation_protocol.md` | **The pre-registration**: claims C1–C4, the four setups, data, grading rubric, human check, statistics, decision rules, limitations, signatures. Registered 30 Nov 2026 | The final results lose their "rules set in advance" proof |
-| `demo_script.md` | The live-demo walkthrough: what to click and say, fallbacks, expected questions. Its numbers are from the dev set and will be updated with the test results | You present without a script |
+| `demo_script.md` | The live-demo walkthrough: what to click and say, the test-set results, fallbacks, expected questions | You present without a script |
 | `third_party_licences.md` | Check that every library, the MiniLM model and the data may be used and published | Can't show the project is legally publishable |
 | `project_guide.md` | This guide | — |
 

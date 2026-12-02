@@ -7,6 +7,21 @@ measured techniques (FAQ shortcut, safe response cache, spending limits, convers
 prompt-caching layout, adaptive context, reasoning and answer-length control) behind one
 OpenAI-compatible gateway, with model routing last. Every saving is checked for quality.
 
+## Results
+
+Measured on 36 frozen test questions that nobody tuned on, under rules registered before the run
+([evaluation protocol](docs/evaluation_protocol.md), [full results](techstore/runs/2026-12-01_final/results.md)):
+
+| Claim | Result |
+|---|---|
+| Cost at least 40% lower than always using the frontier model | ✅ **−89.6%** (95% CI 83.5–94.2%) |
+| Answer quality no worse than a 0.0625 margin (0–1 score) | ✅ Holds on the human-graded repeat: −0.028 (90% CI −0.056 to 0.000); slightly worse than the baseline, not equal |
+| Routing beats random routing at the same spend | ❌ Not supported on these questions |
+| The response cache never serves a wrong saved answer | ❌ One false hit (an HDMI question got the USB-C answer) |
+
+The token techniques alone saved 21.7% with identical quality; most of the saving comes from
+answering with the cheaper model. Every technique, and what it measured: [TECHNIQUES.md](TECHNIQUES.md).
+
 ## Repository layout
 
 | Folder | What it is |

@@ -1,8 +1,36 @@
 # Tokenomics: every cost and token technique, explained
 
 What each technique attacks, how it works, what we measured, and where it stands.
-Status as of **19 November 2026**. Numbers come from the run notes in `techstore/runs/`;
-terms are explained in [LEARNING.md](LEARNING.md).
+Status as of **3 December 2026**, after the final test-set run. Numbers come from the run notes in
+`techstore/runs/`; terms are explained in [LEARNING.md](LEARNING.md).
+
+## The final result, first
+
+On the **36 frozen test questions** (pre-registered, run 1 Dec 2026, 3 repeats per setup;
+[full results](techstore/runs/2026-12-01_final/results.md)):
+
+| Setup | Cost per run of 36 | vs baseline | Correct / partial / wrong (108, AI grades) |
+|---|---|---|---|
+| A0 Sol, every technique off | $0.0974 | — | 105 / 3 / 0 |
+| A1 Sol + token techniques (1, 3, 5) | $0.0763 | **−21.7%** | 105 / 3 / 0 |
+| A2 Luna + token techniques | $0.0059 | −93.9% | 101 / 7 / 0 |
+| A3 **Tokenomics** (+ FAQ shortcut, routing) | $0.0101 | **−89.6%** | 97 / 10 / 1 |
+
+- **Cost claim (C1) holds:** −89.6%, 95% CI 83.5% to 94.2%.
+- **Quality claim (C2) holds**, narrowly: on the human-graded repeat the drop is −0.028 on a 0–1
+  score (90% CI −0.056 to 0.000), inside the 0.0625 margin. The AI grades over all three repeats
+  were inconclusive (−0.042, CI −0.074 to −0.014); AI–human agreement was low (κ = 0.10), so by
+  the registered rule the human verdicts decide. Tokenomics is slightly worse than the baseline,
+  not equal.
+- **The token techniques cost no quality:** A1 matched A0 exactly while saving 21.7%.
+- **Most of the saving comes from the cheaper model,** and so does the quality drop: Luna
+  sometimes says "I don't have information" when the documents have it, leaves out a detail, or
+  (once in 108) miscounts a date.
+- **Routing did not beat random routing** at the same spend, and the **response cache served one
+  wrong answer** (details in §7 and §14).
+
+Everything below was measured on the 64 development questions while building; those questions
+were used for tuning, so they flatter the system. The test-set numbers above are the claim.
 
 ---
 
@@ -188,7 +216,14 @@ margin. **CI runs this suite with the real model on every push**; one wrong reus
 **The saving equals how often customers repeat themselves.** On our question sets it is 0, by
 design (no repeats). Rahul's repeat-traffic set will measure it fairly.
 
-**Status:** `tokenomics/response_cache.py`, inside the gateway.
+**Final run (test set, 1 Dec 2026):** the 12 test questions behind the repeat set, then their 36
+variants, on Sol with the cache on. Reused **4 of 24** true rephrasings (17%), all correct. Of 12
+look-alikes, 11 were answered fresh, but **one was a false hit**: "HDMI cable" matched "type-C
+cable" at 0.928 and got the USB-C answer, which is wrong for that customer. The safety checks
+compare numbers, amounts, dates, product names and negations, not connector or cable types, so
+nothing stopped it. **C4 fails.** A guard for such terms is future work, tested on new pairs.
+
+**Status:** `tokenomics/response_cache.py`, inside the gateway; off by default in TechStore.
 
 ---
 
@@ -204,6 +239,8 @@ closer than any other), has no numbers, is a single question, and names no speci
 
 **Measured:** 3 of 64 dev questions answered, in **~8 ms instead of ~3 s**, with **0 wrong
 matches**: −3.8% tokens on a deliberately hard question set (real traffic has more FAQs).
+**Final run:** 0 of 108 test answers came from the FAQ: Rahul's test questions are more specific
+than the FAQ entries. It saved nothing there and served nothing wrong.
 
 **Status:** `tokenomics/faq.py` (matcher) + `techstore/data/faq.jsonl`. Rahul approved all 23
 answers (`techstore/FAQ_REVIEW.md`); an unapproved answer is still never served, and a question
@@ -368,6 +405,20 @@ had visible patterns: a refusal line before a real answer, or "I don't have info
 ~3.5× more (it escalates on a phrase that is usually legitimate). The checks were designed on the dev answers, so
 the fair number comes from Rahul's fresh test questions.
 
+**Final run (test set): the router did not beat random (C3 not supported).** Per run of 36, Tokenomics scored 34.0
+against 34.9 for a random router sending the same number of questions to Sol, and 34.8 for always-Luna, while
+costing ~70% more than always-Luna ($0.0101 vs $0.0059). Two reasons, both visible in the answers:
+- its Sol calls went to questions Luna already answered correctly: t025 every repeat (code in the question, a hard
+  rule) and t035/t018 (refusal-like openings);
+- it missed the answers that needed Sol: Luna's "I don't have information about…" signal is 0.3, below the 0.5
+  threshold. Lowering the threshold is no fix: the same signal also fired on 24 correct answers, where the
+  documents really lacked the fact.
+
+The "100% of the oracle's saving captured" figure from the analysis compares cost only (the oracle happens to spend
+the same) and is not evidence the router chooses well. What this shows is that the current signals don't pick the
+right questions on this test set, not that routing as an idea fails; a signal that separates "really not in the
+documents" from "Luna being over-cautious" is the first item of future work.
+
 **Status:** `tokenomics/routing.py`; `routing_replay.py`. **TechStore's default model since 2026-11-30**
 (`DEFAULT_MODEL=auto`: CLI, `batch_run.py`, demo); experiments that need one fixed model pass `--model`. In the
 gateway, apps opt in per request with `"model": "auto"` (a request naming a model gets that model).
@@ -412,15 +463,16 @@ were never cached, and limit refusals reached the customer as a polite message.
 | 4 | Sentence trimming | Documents | −13% doc tokens but lost facts | ❌ Rejected |
 | 5 | Adaptive context | Documents | Sol −12.4% cost, 64/64 (−16% with #3) | ✅ Default |
 | 6 | Prompt compression | Documents | — | ❌ Out (mentor) |
-| 7 | Safe response cache | Repeated questions | = repeat rate; 45/45 safety | ✅ Built |
-| 8 | FAQ shortcut | Common questions | −3.8% tokens on a hard set; 8 ms | ✅ On (23/23 approved) |
+| 7 | Safe response cache | Repeated questions | = repeat rate; 45/45 dev safety pairs; **test: 4/24 reused, 1 false hit (C4 fails)** | ✅ Built, off in TechStore |
+| 8 | FAQ shortcut | Common questions | −3.8% tokens on a hard set; 8 ms; test: 0 of 108 | ✅ On (23/23 approved) |
 | 9 | Conversation memory | Chat history | −24% at 10 turns, −46% at 20 (simulated); no context lost | ✅ Available, off |
 | 10 | Prompt caching | Price of repeats | Cache layout −26.5% on long chats (real), 26/26 | ✅ Chat default |
 | 11 | Batch API and Flex | Price, offline work | Exactly −50% per token; confirmed live ($0.0085 → $0.0043) | ✅ Built; confirmed live |
 | 12 | Spending limits | Runaway total | Caps the bill ($29 bug → $1) | ✅ Built |
-| 14 | **Model routing** (cheap-first + escalation) | **Price per token** | −88% to −92% (replay); **−90% live**, 64/64 (AI drafts) | ✅ Default; confirmed live |
+| 14 | **Model routing** (cheap-first + escalation) | **Price per token** | Dev: −90% live; **test: −89.6% vs baseline**, but no better than random routing (C3) | ✅ Default |
 
 Techniques 1–12 mostly cut **tokens**; together their saving is meaningful but moderate (Sol −16% from
-adaptive context + `verbosity=low`). **Routing** attacks the largest lever, the **20× price gap** between Sol
-and Luna: on the dev set it cut cost ~90% with no wrong answers, because Luna turned out good enough for almost
-every question. Rahul's fresh test questions will show whether that holds on questions nobody tuned for.
+adaptive context + `verbosity=low` on the dev set; **−21.7% at identical quality on the test set**). **Routing**
+attacks the largest lever, the **20× price gap** between Sol and Luna: on the test set Tokenomics cost **89.6% less**
+than the baseline, with a small quality drop inside the pre-registered margin. That saving comes from Luna being
+good enough for most questions; the router's own choices did no better than random on these questions.

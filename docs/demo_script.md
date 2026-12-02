@@ -3,13 +3,14 @@
 A walkthrough for presenting Tokenomics live: what to click, what the audience will see, what
 to say. It runs about **10 minutes**, plus questions. **Presenter: Kanishk**, for the whole demo.
 
-**The story in one line:** *a support chatbot can cost over 90% less with no drop in answer
-quality, and we can prove it.*
+**The story in one line:** *we cut a support chatbot's cost by about 90%, proved it on
+questions we never tuned on, and found exactly where the cheap model loses a little quality.*
 
-Every number below is a **measured** result on our 64 development questions (real OpenAI runs,
-2026-11-25/26). Those questions were used while building, so they flatter the system. The final
-numbers come from the **36 frozen test questions** (pre-registered, not run yet). Say this out
-loud in the demo: it's the most convincing part of the method.
+The headline numbers (Part 3) come from the **36 frozen test questions**, run on 1 Dec 2026
+under rules registered before the run ([results](../techstore/runs/2026-12-01_final/results.md)).
+Numbers quoted during the live demo (Part 2) are from the 64 development questions we built on.
+Say this out loud: the method is the most convincing part, including the claims that **didn't**
+pass.
 
 ---
 
@@ -93,8 +94,9 @@ Type: `My order sync script fails. Traceback (most recent call last): HTTPError 
 Change **Model** to `gpt-6.1-sol` and ask 2b's question again. Then switch back to `auto`.
 
 - **The audience sees:** the same kind of answer, at a much higher **Cost**.
-- **Say:** "Same question, same documents, same quality. This price gap is the biggest single
-  lever in the project."
+- **Say:** "Same question, same documents, a similar answer. This price gap is the biggest
+  single lever in the project, and on our test questions the cheap model's answers were only
+  slightly worse."
 
 ### 2e. An off-topic question is declined (optional)
 
@@ -116,20 +118,36 @@ Ask a follow-up to an earlier answer, such as `and how long does the refund take
   OpenAI can reuse it from its cache at a much lower price. On long chats that cut the bill
   26.5%, measured."
 
-## Part 3 — Before vs after, in numbers (2 min)
+## Part 3 — Before vs after, on the test questions (2.5 min)
 
-Show this table (the measured results, from `TECHNIQUES.md` and `techstore/runs/`):
+Show this table: the final, pre-registered run on Rahul's 36 frozen test questions, three
+repeats per setup (`techstore/runs/2026-12-01_final/results.md`):
 
-| Setup (64 questions, real runs) | Cost | vs start | Correct answers |
+| Setup (36 test questions, 3 repeats) | Cost per run | vs baseline | Correct / partial / wrong (of 108) |
 |---|---|---|---|
-| Sol, everything off (original 436-token instructions) | $0.1721 | — | 64 / 64 |
-| Sol + token techniques (short instructions, adaptive context, `verbosity=low`) | $0.1242 | **−28%** | 64 / 64 |
-| + routing (Luna first, Sol only when needed; replayed from real answers) | $0.0104 | **−94%** | 63 correct, 1 partial, **0 wrong** |
-| + Batch API, for work that can wait up to 24 hours | half of any row above | −50% per token | same answers |
+| A0: Sol, everything off | $0.0974 | — | 105 / 3 / 0 |
+| A1: Sol + token techniques | $0.0763 | **−21.7%** | 105 / 3 / 0 |
+| A2: Luna + token techniques | $0.0059 | −93.9% | 101 / 7 / 0 |
+| A3: **Tokenomics** (+ FAQ, routing) | $0.0101 | **−89.6%** | 97 / 10 / 1 |
 
-> "The token techniques shave 28% off the expensive model. Routing changes which model
-> answers, and that's where most of the saving is. Batch halves whatever is left, for work that
-> isn't urgent, like our own test runs."
+> "The token techniques saved 21.7% with exactly the same quality. Switching most questions to
+> the cheaper model takes the saving to about 90%. That's where the quality cost is too: a few
+> more partial answers, mostly the cheap model saying 'I don't have information' when the
+> documents did have it."
+
+Then the four claims, in one slide:
+
+| Claim (registered before the run) | Result |
+|---|---|
+| C1: at least 40% cheaper | ✅ −89.6% (95% CI 83.5–94.2%) |
+| C2: quality no worse than a 0.0625 margin | ✅ −0.028 on the human-graded repeat (90% CI −0.056 to 0.000) |
+| C3: routing beats random routing | ❌ Not on these questions |
+| C4: the cache never serves a wrong answer | ❌ One false hit |
+
+> "Two claims passed, two didn't, and we report all four. C2 passed narrowly, and on the AI's
+> grades over all three repeats it was inconclusive, so we say 'slightly worse, within the
+> margin', not 'the same'. Our own safety test caught the cache serving a USB-C answer to an
+> HDMI question. Finding that is what the test is for."
 
 **Optional live proof in the terminal** (mock mode, free). The same question, everything off,
 then everything on:
@@ -168,17 +186,21 @@ This part turns a cost demo into an experiment. Show the files as you speak.
    30 Nov 2026, before the final run. Git's timestamp proves the order.
 4. **Fair comparisons for routing.** We also compare it with a *random* router that sends the
    same number of questions to Sol, and with an *oracle* that knows the right answer in
-   advance.
-5. **Safety tests.** Questions that look alike but need different answers ("Can I cancel
+   advance. On the test questions our router **did not beat random**, and we report that.
+5. **Graded blind, and checked by a person.** Claude graded all 432 answers without knowing
+   which setup wrote them; Rahul re-graded 133 blind. Their agreement was low (κ = 0.10), so by
+   our own rule his grades decided the quality claim.
+6. **Safety tests.** Questions that look alike but need different answers ("Can I cancel
    *before* the order ships?" vs "*after*", or order 48390 vs 48391) must never share a cached
    answer. CI checks 45 such pairs on every change.
-6. **Spending limits.** A runaway loop would have cost $29. The limits cap it at about $1.
+7. **Spending limits.** A runaway loop would have cost $29. The limits cap it at about $1.
 
 ## Part 5 — Close (30 s)
 
-> "Same answers, about a tenth of the price, on our development questions. The frozen test set
-> will show whether that holds on questions we never saw. And because the gateway speaks
-> OpenAI's API, any app can switch to it by changing two settings."
+> "About a tenth of the price, on questions we never tuned on, with answers only slightly worse
+> and within the margin we set in advance. We also found what to fix next: the cheap model's
+> over-caution, the router's signals, and one gap in the cache's safety checks. And because the
+> gateway speaks OpenAI's API, any app can switch to it by changing two settings."
 
 ---
 
@@ -196,18 +218,41 @@ Keep a **screen recording** of a good rehearsal as a last-resort backup.
 
 ## Questions to expect (honest answers)
 
-**"Is the router smarter than random?"** Slightly. Sending the same number of questions to Sol
-at random costs the same, but gets 1 to 2 fewer correct answers out of 64. That held in all six
-replays, but it's too small a gap to be sure of. Luna was right on nearly all 64, so most of the
-saving comes from the price gap, not from clever choosing. The check exists for harder traffic,
-and the frozen test set will show whether it earns its place.
+**"Quality dropped. Is Tokenomics worth it?"** On the test questions: 97 of 108 correct, 10
+partial, 1 wrong, against 105 / 3 / 0 for the baseline, at 89.6% less cost. The losses are mostly
+partial answers, not wrong ones. Whether that trade is right is a business choice; we measured it
+so it can be made with data.
 
-**"Why not just use Luna for everything?"** On the dev set, always-Luna got 62 correct and 2
-partial. The router got 63 correct and 1 partial for about $0.002 more. The router is
-insurance. Its value depends on how often the cheap model struggles.
+**"Why does C2 pass on one grader but not the other?"** The registered rule: if the AI grader and
+the human agree too little (κ < 0.6), the human grades on repeat 1 decide. κ was 0.10, so Rahul's
+grades decided, and C2 holds (−0.028, inside −0.0625). On those same 72 answers the AI's grades give
+exactly the same result; the AI's inconclusive result comes from repeats 2 and 3, which the rule
+doesn't use. We report both.
 
-**"Aren't these numbers tuned to your own questions?"** Yes, and we say so. That's exactly why
-the final numbers come only from the 36 frozen questions, judged by rules written in advance.
+**"Why is κ so low if they agreed on 86%?"** Almost every answer is "correct" for both, so 85%
+agreement is expected by chance; κ removes that. Where they differed, it was two readings of the
+rubric: Rahul judged against the whole knowledge base, the AI against only what the model was
+given. A calibration round before grading would have aligned them.
+
+**"Is the router smarter than random?"** Not on our test questions: 34.0 of 36 against 34.9 for a
+random router with the same spend. It sent questions to Sol that Luna already answered correctly,
+and missed Luna's "I don't have information" answers. On the development set it looked slightly
+better than random; the test set didn't confirm that, which is exactly why we keep a test set.
+
+**"Why not just use Luna for everything?"** On these questions, always-Luna was the best value:
+$0.0059 per 36 questions and 34.8 of 36. The router is insurance for harder traffic than this test
+set contained, and its signals need work.
+
+**"Would you ship the response cache?"** Not as it is. Our safety test found one false hit (HDMI
+vs USB-C cable). It's off by default in TechStore; a guard for product and connector terms is
+the fix, tested on new pairs.
+
+**"Why not fix those and re-run?"** Changing the system after seeing the test results would make
+the test meaningless. Fixes get tested on new questions.
+
+**"Aren't 36 questions too few?"** Yes, and we say so. It's enough to prove the cost saving
+clearly, not enough to rule out every small quality difference. More questions is the top next
+step.
 
 **"What if OpenAI changes its prices?"** Every cost comes from one dated table. CI warns after 60
 days and fails after 90, and a weekly job checks it even when nobody pushes. The percentages
@@ -215,7 +260,11 @@ mostly survive a price change, because both sides of every comparison use the sa
 
 **"Who wrote the questions?"** The development questions: us, with help from AI. The test
 questions: Rahul, with Gemini only for phrasing ideas. Not GPT, the model under test, and not
-Claude, which helped write the knowledge base.
+Claude, which helped write the knowledge base and graded the answers.
+
+**"Who graded, and was it blind?"** Claude graded all 432 answers without seeing the setup,
+model or cost. Rahul graded 133 of them blind. Kanishk stepped out of grading after seeing the
+AI's grades, and that is recorded as a deviation.
 
 **"Is any of this real customer data?"** No. TechStore and everything in it is fictional. See
 `docs/third_party_licences.md`.
